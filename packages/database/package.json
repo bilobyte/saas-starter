@@ -34,7 +34,6 @@
     "studio": "drizzle-kit studio",
     "seed": "tsx scripts/seeds/seed.ts",
     "seed:owner": "tsx scripts/seeds/seed-owner.ts",
-    "seed:products": "tsx scripts/seeds/seed-products.ts",
     "supabase:start": "pnpm exec supabase start",
     "supabase:stop": "supabase stop",
     "supabase:reset": "supabase db reset"

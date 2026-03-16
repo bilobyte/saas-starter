@@ -25,7 +25,7 @@ export class PublicAuthService {
             await this.authUserService.create({
                 email: input.email,
                 password: input.password,
-                role: "customer",
+                role: "member",
                 first_name,
                 last_name,
                 phone: input.phone,
@@ -96,7 +96,7 @@ export class PublicAuthService {
 function splitName(name: string): { first_name: string; last_name?: string | null } {
     const normalized = name.trim().replace(/\s+/g, " ");
     if (!normalized) {
-        return { first_name: "Customer", last_name: null };
+        return { first_name: "Member", last_name: null };
     }
 
     const [first, ...rest] = normalized.split(" ");

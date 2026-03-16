@@ -35,11 +35,11 @@ export default function SettingsPage() {
                 </Card>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Steuern</CardTitle>
-                        <CardDescription>Steuereinstellungen und Regeln verwalten.</CardDescription>
+                        <CardTitle>Assets</CardTitle>
+                        <CardDescription>Zentrale Medien und Dateien verwalten.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Link className="text-sm text-primary hover:underline" href="tax">
+                        <Link className="text-sm text-primary hover:underline" href="assets">
                             Zum Bereich
                         </Link>
                     </CardContent>

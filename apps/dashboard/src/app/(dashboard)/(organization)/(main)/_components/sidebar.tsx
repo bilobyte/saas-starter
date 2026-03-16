@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ChartNoAxesColumn, LayoutDashboard, Package, PlusIcon, Settings, Store, TagIcon, Users2 } from "lucide-react";
+import { FolderKanban, LayoutDashboard, Settings, Store, UserCog } from "lucide-react";
 import {
     Sidebar,
     SidebarContent,
@@ -31,49 +31,30 @@ const sidebarGroups: SidebarGroupType[] = [
                 icon: LayoutDashboard,
                 exact: true,
             },
-            {
-                href: "/analytics",
-                label: "Analysen",
-                icon: ChartNoAxesColumn,
-            },
         ],
     },
     {
-        label: "Katalog",
+        label: "Starter",
         items: [
             {
-                href: "/products",
-                label: "Produkte",
-                icon: TagIcon,
-                subItems: [
-                    {
-                        href: "/products/categories",
-                        label: "Kategorien",
-                    },
-                    {
-                        href: "/products/bundles",
-                        label: "Menüs",
-                    },
-                    {
-                        href: "/products/modifiers",
-                        label: "Extras",
-                    },
-                    {
-                        href: "/products/tags",
-                        label: "Tags",
-                    },
-                ]
+                href: "/settings/locations",
+                label: "Standorte",
+                icon: Store,
             },
         ],
     },
     {
         label: "Organisation",
         items: [
-
             {
-                href: "/staff",
-                label: "Personal",
-                icon: Users2,
+                href: "/settings/users",
+                label: "Benutzer",
+                icon: UserCog,
+            },
+            {
+                href: "/settings/assets",
+                label: "Assets",
+                icon: FolderKanban,
             },
         ],
     },

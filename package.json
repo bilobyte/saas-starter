@@ -6,7 +6,6 @@
     "dev:dashboard": "turbo dev --filter=@starter/dashboard",
     "dev:api": "turbo dev --filter=@starter/api",
     "dev:types": "turbo dev --filter=@starter/types",
-    "dev:mobile": "turbo dev --filter=@starter/mobile",
     "build": "turbo build --filter='./packages/*'",
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",

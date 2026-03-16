@@ -21,10 +21,6 @@ import Link from "next/link";
 import {
     Settings,
     Clock,
-    ShoppingBag,
-    Truck,
-    BadgeEuro,
-    CreditCard,
     Bell,
     Users,
     Palette,
@@ -52,20 +48,6 @@ const LocationSettingsSidebar = () => {
                     { href: s("/settings"), label: "Allgemein", icon: Settings },
                     { href: s("/settings/hours"), label: "Öffnungszeiten", icon: Clock },
                     { href: s("/settings/media"), label: "Medien", icon: ImageIcon },
-                ],
-            },
-            {
-                label: "Betrieb",
-                items: [
-                    { href: s("/settings/order-handling"), label: "Bestellabwicklung", icon: ShoppingBag },
-                    { href: s("/settings/fulfillment"), label: "Auslieferung", icon: Truck },
-                ],
-            },
-            {
-                label: "Finanzen",
-                items: [
-                    { href: s("/settings/pricing-taxes"), label: "Preise & Steuern", icon: BadgeEuro },
-                    { href: s("/settings/payments"), label: "Zahlungen", icon: CreditCard },
                 ],
             },
             {

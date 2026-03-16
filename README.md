@@ -6,7 +6,6 @@ It keeps the platform structure that was already working well:
 
 - `apps/dashboard`: Next.js admin app
 - `apps/api`: NestJS API
-- `apps/mobile`: Expo mobile app
 - `packages/database`: Drizzle + Supabase database package
 - `packages/modules`: shared backend domain/services layer
 - `packages/types`: shared DTO and HTTP types
@@ -26,12 +25,11 @@ pnpm install
 pnpm dev
 pnpm dev:dashboard
 pnpm dev:api
-pnpm dev:mobile
 ```
 
 ## Suggested Next Cleanup
 
 - Replace restaurant-specific copy in admin and mobile apps
 - Extract generic auth, organization, membership, and media foundations
-- Replace catalog/order-specific modules with example or starter modules
+- Replace remaining restaurant-specific copy with neutral starter copy
 - Rework database schema and seed scripts into neutral starter defaults

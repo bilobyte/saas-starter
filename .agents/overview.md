@@ -10,7 +10,6 @@ Project conventions are split into focused skills in `.agents/skills/`:
 | [file-naming](skills/file-naming/SKILL.md) | File/folder naming rules, suffix patterns, and legacy exceptions |
 | [types-package](skills/types-package/SKILL.md) | DTO + HTTP contract conventions in `@starter/types` |
 | [admin-modules](skills/admin-modules/SKILL.md) | Feature module conventions for `apps/dashboard/src/modules` |
-| [mobile-modules](skills/mobile-modules/SKILL.md) | Feature module conventions for `apps/mobile/src/modules` |
 | [api-backend](skills/api-backend/SKILL.md) | NestJS channel/controller/guard conventions in `apps/api` |
 | [modules-package](skills/modules-package/SKILL.md) | Reusable domain service/repository patterns in `@starter/modules` |
 | [database](skills/database/SKILL.md) | Drizzle schema, migration, SQL policy/function workflows |
@@ -25,7 +24,6 @@ Project conventions are split into focused skills in `.agents/skills/`:
 - Apps:
   - `apps/dashboard`
   - `apps/api`
-  - `apps/mobile`
 - Shared packages:
   - `packages/types`
   - `packages/modules`

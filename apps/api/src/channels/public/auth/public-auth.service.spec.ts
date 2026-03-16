@@ -22,7 +22,7 @@ function createSubject() {
 }
 
 describe("PublicAuthService", () => {
-  it("signup creates customer and returns login session", async () => {
+  it("signup creates a member and returns login session", async () => {
     const { service, authUserService } = createSubject();
 
     authUserService.create.mockResolvedValue({ id: "user-1" });
@@ -44,7 +44,7 @@ describe("PublicAuthService", () => {
     expect(authUserService.create).toHaveBeenCalledWith(
       expect.objectContaining({
         email: "test@example.com",
-        role: "customer",
+        role: "member",
         first_name: "Max",
         last_name: "Mustermann",
         phone: "+491701234567",

@@ -4,10 +4,6 @@ import { locationScopedHref } from "@/modules/location/utils";
 
 const SECTIONS = [
     { label: "Öffnungszeiten", path: "/settings/hours" },
-    { label: "Bestellabwicklung", path: "/settings/order-handling" },
-    { label: "Auslieferung", path: "/settings/fulfillment" },
-    { label: "Preise und Steuern", path: "/settings/pricing-taxes" },
-    { label: "Zahlungen", path: "/settings/payments" },
     { label: "Benachrichtigungen", path: "/settings/notifications" },
     { label: "Personal", path: "/settings/staff" },
     { label: "Markendesign", path: "/settings/branding" },
@@ -26,7 +22,7 @@ export function LocationSettingsNavigationCard({
             <CardHeader>
                 <CardTitle>Weitere Einstellungen</CardTitle>
                 <CardDescription>
-                    Öffne zusätzliche Bereiche für Betrieb, Personal und Integrationen.
+                    Oeffne zusaetzliche Bereiche fuer Kommunikation, Team und Branding.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">

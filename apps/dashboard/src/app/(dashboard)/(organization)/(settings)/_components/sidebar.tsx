@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BadgePercent, ImageIcon, Settings, Store, Tags, Undo2, User, Users } from "lucide-react";
+import { ImageIcon, Settings, Store, Undo2, Users } from "lucide-react";
 import {
     Sidebar,
     SidebarContent,
@@ -31,7 +31,6 @@ const SettingsSidebar = () => {
                 items: [
                     { label: "Allgemein", href: "/settings", icon: Settings },
                     { label: "Medien", href: "/settings/assets", icon: ImageIcon },
-                    { label: "Steuern", href: "/settings/tax", icon: BadgePercent },
                 ],
             },
             {

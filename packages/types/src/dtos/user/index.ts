@@ -41,12 +41,12 @@ export interface UpdateUserProfileDto {
 export interface CreateUserDto {
     email: string;
     password: string;
-    /** 
-     * In this system, a user without a role can do nothing except being a customer
-     * roles: 
+    /**
+     * Platform-level role identifier.
+     * Common starter roles:
      * - owner
      * - location_manager
-     * - customer
+     * - member
      */
     role: string;
     first_name: string;

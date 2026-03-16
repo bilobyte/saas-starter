@@ -13,7 +13,7 @@
   - `.skills/*`
 - Remaining tasks:
   - replace restaurant-specific product/domain modules with neutral starter examples
-  - clean up restaurant-specific copy in dashboard and mobile
+  - clean up remaining restaurant-specific copy in dashboard
   - validate install/build in the new repo after dependencies are installed
 - Open questions/risks:
   - domain code is still restaurant-specific

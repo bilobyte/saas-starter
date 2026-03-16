@@ -1,5 +1,0 @@
-export * from "./category.types"
-export * from "./category.read-repo"
-export * from "./category.repo"
-export * from "./category-definition.read-repo"
-export * from "./category-definition.repo"

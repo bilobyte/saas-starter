@@ -1,4 +1,4 @@
-# Modules Folder (Admin)
+# Modules Folder (Dashboard)
 
 ## Folder Structure
 

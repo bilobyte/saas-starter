@@ -3,17 +3,10 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
-    Box,
-    ChartNoAxesColumn,
-    FolderOpen,
+    FolderKanban,
     LayoutDashboard,
-    Megaphone,
-    Plus,
     Settings,
-    ShoppingBag,
-    TagIcon,
     Users2,
-    UtensilsCrossed,
 } from "lucide-react";
 import {
     Sidebar,
@@ -50,53 +43,26 @@ export default function LocationMainSidebar() {
                         label: "Dashboard",
                         icon: LayoutDashboard,
                         exact: true
-                    },
-                    {
-                        href: locationScopedHref("/analytics", locationId),
-                        label: "Analysen",
-                        icon: ChartNoAxesColumn
                     }
                 ]
             },
             {
-                label: "Verwaltung",
+                label: "Standort",
                 items: [
                     {
-                        href: locationScopedHref("/orders", locationId),
-                        label: "Bestellungen",
-                        icon: ShoppingBag
+                        href: locationScopedHref("/settings", locationId),
+                        label: "Allgemein",
+                        icon: Settings,
                     },
                     {
-                        href: locationScopedHref("/customers", locationId),
-                        label: "Kunden",
+                        href: locationScopedHref("/settings/staff", locationId),
+                        label: "Team",
                         icon: Users2
                     },
                     {
-                        href: locationScopedHref("/menu/products", locationId),
-                        label: "Speisekarte",
-                        icon: UtensilsCrossed,
-                        subItems: [
-                            {
-                                href: locationScopedHref("/menu/categories", locationId),
-                                label: "Kategorien",
-                                icon: FolderOpen,
-                            },
-                            {
-                                href: locationScopedHref("/menu/bundles", locationId),
-                                label: "Menüs",
-                                icon: Box,
-                            },
-                            {
-                                href: locationScopedHref("/menu/modifiers", locationId),
-                                label: "Extras",
-                                icon: Plus,
-                            }
-                        ]
-                    },
-                    {
-                        href: locationScopedHref("/marketing", locationId),
-                        label: "Marketing",
-                        icon: Megaphone
+                        href: locationScopedHref("/settings/media", locationId),
+                        label: "Assets",
+                        icon: FolderKanban,
                     }
                 ]
             }
