@@ -43,7 +43,6 @@
     "dependencies": {
         "@starter/database": "workspace:*",
         "@starter/utils": "workspace:*",
-        "@starter/workflow": "workspace:*",
         "dotenv": "^17.2.4"
     },
     "devDependencies": {

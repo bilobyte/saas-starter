@@ -7,6 +7,7 @@
   - removed restaurant-specific and tenant-specific modules instead of keeping placeholder business logic
   - starter scope is now auth + user profile + generic dashboard shell only
   - renamed the internal dashboard route group from `(organization)` to `(workspace)` to remove domain-specific folder semantics
+  - removed leftover workflow/container helpers from `packages/modules/src/common` and dropped the `@starter/workflow` dependency from `@starter/modules`
   - made `.skills` the canonical skills folder with symlink wrappers
 - Files changed:
   - root workspace files
@@ -19,7 +20,7 @@
   - `.skills/*`
 - Remaining tasks:
   - install dependencies and run typechecks/builds
-  - optionally commit the reusable-starter cleanup
+  - optionally commit the workflow-helper cleanup
 - Open questions/risks:
   - verification is blocked until `node_modules` exists in this repo
   - some package dependencies remain broad even though the business code has been removed
