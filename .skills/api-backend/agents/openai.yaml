@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Backend"
+  short_description: "Conventions for NestJS channel endpoints"
+  default_prompt: "Use $api-backend to add or refactor NestJS channel endpoints with guards, mappers, and typed contracts."

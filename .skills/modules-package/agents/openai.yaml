@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modules Package"
+  short_description: "Patterns for reusable backend domain logic"
+  default_prompt: "Use $modules-package to implement reusable backend domain logic in packages/modules with service/repository patterns."

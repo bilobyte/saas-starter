@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database"
+  short_description: "Schema, migration, SQL policy workflow"
+  default_prompt: "Use $database to change Drizzle schema, SQL policies/functions, migrations, and seed scripts safely."

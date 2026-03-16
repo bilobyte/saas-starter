@@ -1,0 +1,21 @@
+- Objective: turn the restaurant-system monorepo into a reusable SaaS starter while preserving its architecture and project rules
+- Active skills: inherited repo skills in `.skills`, available through `.agents/skills`
+- Decisions made:
+  - copied the monorepo source into this repo
+  - renamed `apps/admin` to `apps/dashboard`
+  - renamed workspace scope from `@rms/*` to `@starter/*`
+  - kept API channel naming and domain code as-is for now
+  - made `.skills` the canonical skills folder with symlink wrappers
+- Files changed:
+  - root workspace files
+  - `apps/dashboard`
+  - `.agents/*`
+  - `.skills/*`
+- Remaining tasks:
+  - replace restaurant-specific product/domain modules with neutral starter examples
+  - clean up restaurant-specific copy in dashboard and mobile
+  - validate install/build in the new repo after dependencies are installed
+- Open questions/risks:
+  - domain code is still restaurant-specific
+  - dependencies have not been installed or validated in this repo yet
+- Exact next step: install dependencies in `saas-starter` and run focused checks, then start neutralizing domain-specific modules

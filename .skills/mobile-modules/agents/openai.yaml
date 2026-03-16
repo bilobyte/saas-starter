@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Modules"
+  short_description: "Conventions for apps/mobile feature modules"
+  default_prompt: "Use $mobile-modules to implement or refactor apps/mobile feature modules with API/hooks/context/service layering."

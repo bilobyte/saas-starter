@@ -1,0 +1,1 @@
+// coming soon. bundles will use the same principle as product but with some changes

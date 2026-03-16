@@ -1,0 +1,4 @@
+interface:
+  display_name: "File Naming"
+  short_description: "Naming and suffix conventions by layer"
+  default_prompt: "Use $file-naming to create or rename files and folders following repository naming conventions."

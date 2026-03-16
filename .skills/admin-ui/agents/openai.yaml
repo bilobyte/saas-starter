@@ -1,0 +1,4 @@
+interface:
+  display_name: "Admin UI"
+  short_description: "Guidelines for admin UI implementation"
+  default_prompt: "Use $admin-ui to implement or refactor admin UI features and load only the relevant reference guide."

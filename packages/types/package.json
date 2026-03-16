@@ -1,0 +1,28 @@
+{
+    "name": "@starter/types",
+    "version": "0.0.0",
+    "private": true,
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "module": "./dist/index.js",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "default": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist/**"
+    ],
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "typecheck": "tsc -p tsconfig.json",
+        "clean": "rimraf dist"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "^2.89.0"
+    },
+    "devDependencies": {}
+}

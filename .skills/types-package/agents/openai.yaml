@@ -1,0 +1,4 @@
+interface:
+  display_name: "Types Package"
+  short_description: "Shared DTO and HTTP contract conventions"
+  default_prompt: "Use $types-package to add or change shared DTOs and HTTP contracts in packages/types with correct exports."

@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "command": "pnpm supabase:start",
+            "label": "supabase start"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm supabase:stop",
+            "label": "supabase stop"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm supabase:reset",
+            "label": "supabase reset"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm db:init-migration",
+            "label": "db:init-migration"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm db:generate",
+            "label": "db:generate"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm db:migrate",
+            "label": "db migrate"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm db:push",
+            "label": "db push"
+        },
+        {
+            "type": "shell",
+            "command": "pnpm db:seed",
+            "label": "db seed"
+        },
+        {
+            "type": "shell",
+            "command": "for d in .agents/skills/*; do python3 \"$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py\" \"$d\" || exit 1; done",
+            "label": "validate skills"
+        }
+    ]
+}

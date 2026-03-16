@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Writing"
+  short_description: "Write repo tests with seeded data"
+  default_prompt: "Use $test-writing to add or update tests in this repo, reusing the seeded location UUID when possible."

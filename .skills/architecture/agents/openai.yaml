@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture"
+  short_description: "Monorepo boundaries and cross-package flow"
+  default_prompt: "Use $architecture to plan cross-package changes and keep layer boundaries and feature flow consistent."

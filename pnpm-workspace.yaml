@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/*/*
+
+ignoredBuiltDependencies:
+  - supabase
+
+onlyBuiltDependencies:
+  - supabase
