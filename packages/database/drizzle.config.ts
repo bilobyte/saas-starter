@@ -17,8 +17,6 @@ export default defineConfig({
     // Filter by your Postgres schemas
     schemaFilter: [
         'public',
-        'org',
-        'access',
         '!auth'
     ],
     tablesFilter: [

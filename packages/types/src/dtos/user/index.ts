@@ -1,8 +1,8 @@
-export type AdminRole = "owner" | "location_manager";
+export type AdminRole = "admin" | "member";
 
 export const AdminRoles = {
-    OWNER: "owner",
-    LOCATION_MANAGER: "location_manager",
+    ADMIN: "admin",
+    MEMBER: "member",
 } as Record<Uppercase<AdminRole>, AdminRole>;
 
 export interface UserProfileDto {
@@ -44,8 +44,7 @@ export interface CreateUserDto {
     /**
      * Platform-level role identifier.
      * Common starter roles:
-     * - owner
-     * - location_manager
+     * - admin
      * - member
      */
     role: string;

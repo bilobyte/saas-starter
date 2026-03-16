@@ -3,9 +3,6 @@ import "server-only";
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
 import { ApiError, ApiResponse, BaseApiErrorCode } from "@starter/types";
 import { getSupabaseServerClient } from "./supabase/server-client";
-import { LOCATION_HEADER_KEY } from "./constants";
-import { headers } from "next/headers";
-import { LOCATION_ID_KEY } from "@/modules/location/constants";
 
 // ============================================================
 // CONFIG
@@ -128,22 +125,6 @@ async function getAccessToken(): Promise<string | null> {
     return session?.access_token ?? null;
 }
 
-async function getLocationId(): Promise<string | undefined> {
-    const headerStore = await headers();
-
-    // todo: since we are setting the location cookie, we dont need this regex anymore
-    const locationId = headerStore.get(LOCATION_ID_KEY)
-
-    // Check explicit header first
-    const explicitLocationId = headerStore.get(LOCATION_HEADER_KEY);
-    if (explicitLocationId) return explicitLocationId;
-
-    // Extract from referer URL (e.g., /abc-uuid-123/menu)
-    const referer = headerStore.get("referer");
-    const UUID_REGEX = /\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
-    return referer?.match(UUID_REGEX)?.[1];
-}
-
 export async function makeApiRequest<
     TData,
     TErrorCode extends BaseApiErrorCode = BaseApiErrorCode,
@@ -158,7 +139,6 @@ export async function makeApiRequest<
 }: MakeApiRequestParams<TBody, TQuery>): Promise<ApiResponse<TData, TErrorCode>> {
     try {
         const accessToken = await getAccessToken();
-        const locationId = await getLocationId();
 
         const config: AxiosRequestConfig = {
             method,
@@ -168,9 +148,6 @@ export async function makeApiRequest<
             headers: {
                 ...customHeaders,
                 ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
-                ...(locationId && !customHeaders?.[LOCATION_HEADER_KEY] && {
-                    [LOCATION_HEADER_KEY]: locationId
-                }),
             },
         };
 

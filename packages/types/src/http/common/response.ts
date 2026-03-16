@@ -2,25 +2,10 @@ export type BaseApiErrorCode =
     // auth
     | "INVALID_CREDENTIALS"
     | "UNAUTHENTICATED"
-    // authorization / membership
+    // authorization
     | "ACCESS_DENIED"
-    | "MEMBERSHIP_INACTIVE"
-    | "MEMBERSHIP_NOT_FOUND"
     | "ROLE_NOT_ALLOWED"
     | "SURFACE_NOT_ALLOWED"
-    // setup
-    | "ALREADY_INITIALIZED"
-    | "USER_CREATION_FAILED"
-    // checkout / order / payment
-    | "CHECKOUT_INVALID_ITEM"
-    | "CHECKOUT_MIN_ORDER_NOT_MET"
-    | "CHECKOUT_LOCATION_NOT_AVAILABLE"
-    | "ORDER_INVALID_STATUS_TRANSITION"
-    | "ORDER_NOT_EDITABLE"
-    | "ORDER_ALREADY_CANCELLED"
-    | "PAYMENT_NOT_PENDING"
-    | "PAYMENT_ALREADY_RECEIVED"
-    | "PAYMENT_MARK_FAILED"
     // generic
     | "VALIDATION_ERROR"
     | "NOT_FOUND"

@@ -3,8 +3,3 @@ export type RequestUser = {
     email: string;
     role?: string | null;
 };
-
-export type AuthContext = {
-    user: RequestUser;
-    locationId: string;
-};

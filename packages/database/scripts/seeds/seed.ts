@@ -1,10 +1,8 @@
-import { seedLocation } from "./seed-location";
-import { seedOwner } from "./seed-owner";
+import { seedAdmin } from "./seed-admin";
 import { runSeedAsMain } from "./_utils";
 
 const seeds = [
-    seedLocation,
-    seedOwner,
+    seedAdmin,
 ];
 
 async function seedSelected() {

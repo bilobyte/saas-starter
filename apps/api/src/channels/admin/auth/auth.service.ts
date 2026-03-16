@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { AdminLoginInput, LoginErrorCode, LoginSuccess } from "@starter/types";
-import { isLocationManager } from "./auth.utils";
+import { isAdmin } from "./auth.utils";
 import { AuthUserService } from "@starter/modules";
 
 @Injectable()
@@ -21,7 +21,7 @@ export class AdminAuthService {
             });
         }
 
-        if (!isLocationManager(session.user)) {
+        if (!isAdmin(session.user)) {
             throw new UnauthorizedException({
                 code: "INVALID_CREDENTIALS" satisfies LoginErrorCode,
                 message: "Invalid email or password",

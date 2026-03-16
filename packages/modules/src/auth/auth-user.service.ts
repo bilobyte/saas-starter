@@ -64,14 +64,14 @@ export class AuthUserService {
         }
     }
 
-    async createOwner(input: { email: string; password: string; displayName?: string; }): Promise<AuthUser> {
+    async createAdmin(input: { email: string; password: string; displayName?: string; }): Promise<AuthUser> {
         const user = await this.create(
             {
                 email: input.email,
                 password: input.password,
-                role: AdminRoles.OWNER,
+                role: AdminRoles.ADMIN,
                 display_name: input.displayName,
-                first_name: "Owner",
+                first_name: "Admin",
             }
         )
 

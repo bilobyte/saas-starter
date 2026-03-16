@@ -8,20 +8,17 @@ import {
     BreadcrumbList,
     BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
-import { usePathname, useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { BreadcrumbItem, _useBreadcrumbs } from "./breadcrumbs/breadcrumbs-context";
 
 const LABELS: Record<string, string> = {
     settings: "Einstellungen",
-    users: "Mitarbeiter",
-    staff: "Personal",
-    locations: "Standorte",
+    profile: "Profil",
     hours: "Öffnungszeiten",
     branding: "Branding",
     media: "Medien",
     advanced: "Erweitert",
     notifications: "Benachrichtigungen",
-    assets: "Assets",
 };
 
 function formatLabel(part: string) {
@@ -34,10 +31,7 @@ function formatLabel(part: string) {
 
 export default function TopbarBreadcrumbs() {
     const pathname = usePathname();
-    const params = useParams();
     const { overrides, labelOverrides } = _useBreadcrumbs();
-
-    const locationId = params.location_id as string | undefined;
     const parts = pathname.split("/").filter(Boolean);
 
     function getLabel(part: string) {
@@ -48,39 +42,18 @@ export default function TopbarBreadcrumbs() {
     const defaultItems: BreadcrumbItem[] = (() => {
         const items: BreadcrumbItem[] = [];
 
-        // Handle Location Scope
-        const isLocationRoute = parts[0] === "l" && parts.length > 1;
+        items.push({
+            label: "Dashboard",
+            href: `/`
+        });
 
-        if (isLocationRoute) {
+        let currentHref = "";
+        for (let i = 0; i < parts.length; i++) {
+            currentHref += `/${parts[i]}`;
             items.push({
-                label: "Dashboard",
-                href: `/l/${parts[1]}`
+                label: getLabel(parts[i]),
+                href: currentHref
             });
-
-            let currentHref = `/l/${parts[1]}`;
-            // start from index 2, skipping "l" and locationId
-            for (let i = 2; i < parts.length; i++) {
-                currentHref += `/${parts[i]}`;
-                items.push({
-                    label: getLabel(parts[i]),
-                    href: currentHref
-                });
-            }
-        } else {
-            // Handle Organization Scope
-            items.push({
-                label: "Dashboard",
-                href: `/`
-            });
-
-            let currentHref = "";
-            for (let i = 0; i < parts.length; i++) {
-                currentHref += `/${parts[i]}`;
-                items.push({
-                    label: getLabel(parts[i]),
-                    href: currentHref
-                });
-            }
         }
 
         return items;

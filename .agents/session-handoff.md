@@ -1,21 +1,26 @@
-- Objective: turn the restaurant-system monorepo into a reusable SaaS starter while preserving its architecture and project rules
-- Active skills: inherited repo skills in `.skills`, available through `.agents/skills`
+- Objective: turn the copied monorepo into a reusable SaaS starter with only generic auth, user profile, dashboard shell, and core database entities
+- Active skills: architecture, api-backend, modules-package, types-package, database
 - Decisions made:
   - copied the monorepo source into this repo
   - renamed `apps/admin` to `apps/dashboard`
   - renamed workspace scope from `@rms/*` to `@starter/*`
-  - kept API channel naming and domain code as-is for now
+  - removed restaurant-specific and tenant-specific modules instead of keeping placeholder business logic
+  - starter scope is now auth + user profile + generic dashboard shell only
+  - renamed the internal dashboard route group from `(organization)` to `(workspace)` to remove domain-specific folder semantics
   - made `.skills` the canonical skills folder with symlink wrappers
 - Files changed:
   - root workspace files
   - `apps/dashboard`
+  - `apps/api`
+  - `packages/database`
+  - `packages/modules`
+  - `packages/types`
   - `.agents/*`
   - `.skills/*`
 - Remaining tasks:
-  - replace restaurant-specific product/domain modules with neutral starter examples
-  - clean up remaining restaurant-specific copy in dashboard
-  - validate install/build in the new repo after dependencies are installed
+  - install dependencies and run typechecks/builds
+  - optionally commit the reusable-starter cleanup
 - Open questions/risks:
-  - domain code is still restaurant-specific
-  - dependencies have not been installed or validated in this repo yet
-- Exact next step: install dependencies in `saas-starter` and run focused checks, then start neutralizing domain-specific modules
+  - verification is blocked until `node_modules` exists in this repo
+  - some package dependencies remain broad even though the business code has been removed
+- Exact next step: run `pnpm install`, then run focused `typecheck`/build commands for `@starter/types`, `@starter/database`, `@starter/modules`, and `@starter/api`
