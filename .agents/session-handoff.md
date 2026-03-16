@@ -8,6 +8,8 @@
   - starter scope is now auth + user profile + generic dashboard shell only
   - renamed the internal dashboard route group from `(organization)` to `(workspace)` to remove domain-specific folder semantics
   - removed leftover workflow/container helpers from `packages/modules/src/common` and dropped the `@starter/workflow` dependency from `@starter/modules`
+  - added a real dashboard `typecheck` script and restored missing shadcn/base-ui dependencies so the dashboard can pass TS/build verification
+  - changed the root `build` script to build the full starter workspace, not only shared packages
   - made `.skills` the canonical skills folder with symlink wrappers
 - Files changed:
   - root workspace files
@@ -19,9 +21,8 @@
   - `.agents/*`
   - `.skills/*`
 - Remaining tasks:
-  - install dependencies and run typechecks/builds
-  - optionally commit the workflow-helper cleanup
+  - commit the install + production-readiness fixes
 - Open questions/risks:
-  - verification is blocked until `node_modules` exists in this repo
+  - `pnpm` still warns that some native/build scripts were not approved, although the current checks/builds do not depend on that approval
   - some package dependencies remain broad even though the business code has been removed
-- Exact next step: run `pnpm install`, then run focused `typecheck`/build commands for `@starter/types`, `@starter/database`, `@starter/modules`, and `@starter/api`
+- Exact next step: commit and push the verified install/build hardening changes
