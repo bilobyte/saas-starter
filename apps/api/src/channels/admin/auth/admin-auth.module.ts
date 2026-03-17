@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
-import { AdminAuthController } from "./auth.controller";
-import { AdminAuthService } from "./auth.service";
+import { AdminAuthController } from "./admin-auth.controller";
+import { AdminAuthService } from "./admin-auth.service";
 import { AuthModule } from "@repo/modules";
 
 @Module({

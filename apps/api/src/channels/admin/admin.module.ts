@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { AdminAuthModule } from "./auth/auth.module";
+import { AdminAuthModule } from "./auth/admin-auth.module";
 import { AdminUserProfileModule } from "./user-profile/user-profile.module";
 
 @Module({

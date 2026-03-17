@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { AdminLoginInput, LoginErrorCode, LoginSuccess } from "@repo/types";
-import { isAdmin } from "./auth.utils";
+import { isAdmin } from "./admin-auth.utils";
 import { AuthUserService } from "@repo/modules";
 
 @Injectable()

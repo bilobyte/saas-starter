@@ -1,7 +1,7 @@
 import { Body, Controller, Post } from "@nestjs/common";
 import { Public } from "@/authn/decorators/public.decorator";
 import { AdminLoginInput, LoginSuccess } from "@repo/types";
-import { AdminAuthService } from "./auth.service";
+import { AdminAuthService } from "./admin-auth.service";
 
 @Controller('admin/auth')
 export class AdminAuthController {
