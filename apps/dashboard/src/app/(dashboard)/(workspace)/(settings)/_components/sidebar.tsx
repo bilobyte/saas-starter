@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/sidebar";
 import { UserNav } from "@/components/common/sidebar/user-nav";
 import { SidebarGroupType } from "@/components/common/sidebar/types";
-import { getLastVisitedRoute } from "@/lib/utils/get-last-visitted";
 import { STORAGE_KEY_LAST_VISITED_ROUTE_DASHBOARD } from "@/lib/constants";
 
 const SettingsSidebar = () => {
@@ -33,7 +32,9 @@ const SettingsSidebar = () => {
         },
     ] satisfies SidebarGroupType[];
 
-    const lastVisitedRoute = getLastVisitedRoute(STORAGE_KEY_LAST_VISITED_ROUTE_DASHBOARD, "/");
+    const lastVisitedRoute = typeof window === "undefined"
+        ? "/"
+        : (localStorage.getItem(STORAGE_KEY_LAST_VISITED_ROUTE_DASHBOARD) || "/");
     const backRoute = !lastVisitedRoute.startsWith("/settings") ? lastVisitedRoute : "/";
 
     return (
