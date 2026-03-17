@@ -1,3 +1,3 @@
-import { UserProfile } from "../common";
+import { UserProfileDto } from "../../../dtos";
 
-export type AdminUserProfile = UserProfile;
+export type AdminUserProfile = UserProfileDto;

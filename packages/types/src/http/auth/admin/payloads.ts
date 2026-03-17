@@ -1,4 +1,3 @@
-export type AdminLoginInput = {
-    email: string;
-    password: string;
-}
+import { LoginInput } from "../common";
+
+export type AdminLoginInput = LoginInput;

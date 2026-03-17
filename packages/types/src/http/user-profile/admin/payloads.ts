@@ -1,3 +1,3 @@
-import { UpdateUserProfileDto } from "../../../dtos";
+import { UserProfileUpdateInput } from "../common";
 
-export type AdminUserProfileUpdateInput = UpdateUserProfileDto
+export type AdminUserProfileUpdateInput = UserProfileUpdateInput;

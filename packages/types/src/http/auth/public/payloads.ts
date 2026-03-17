@@ -1,11 +1,4 @@
-export type PublicSignupInput = {
-    email: string;
-    password: string;
-    name: string;
-    phone: string;
-};
+import { LoginInput, SignupInput } from "../common";
 
-export type PublicLoginInput = {
-    email: string;
-    password: string;
-};
+export type PublicSignupInput = SignupInput;
+export type PublicLoginInput = LoginInput;
