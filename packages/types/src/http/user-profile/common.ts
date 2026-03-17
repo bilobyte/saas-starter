@@ -1,3 +1,3 @@
 import { UserProfileDto } from "../../dtos";
 
-export interface BaseUserProfile extends UserProfileDto { }
+export type UserProfile = UserProfileDto;

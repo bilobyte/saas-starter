@@ -1,3 +1,3 @@
-import { BaseUserProfile } from "../common";
+import { UserProfile } from "../common";
 
-export interface AdminUserProfile extends BaseUserProfile { }
+export type AdminUserProfile = UserProfile;
