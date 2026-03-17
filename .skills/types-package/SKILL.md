@@ -9,7 +9,7 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
 
 - Package: `packages/types`
 - Purpose: single source of truth for cross-layer DTOs and HTTP contract shapes.
-- Consumers: `apps/dashboard`, `apps/mobile`, `apps/api`, `packages/modules`, `packages/utils`.
+- Consumers: `apps/dashboard`, `apps/api`, `packages/modules`, `packages/utils`.
 
 ## Folder conventions
 

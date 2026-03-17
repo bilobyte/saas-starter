@@ -1,6 +1,6 @@
 ---
 name: admin-modules
-description: Use when implementing or refactoring features in apps/dashboard/src/modules, including api/hooks/components/context structure and server-action conventions.
+description: Use when implementing or refactoring features in apps/dashboard/src/modules, including api/hooks/components/context structure and dashboard module conventions.
 ---
 
 # Repo Admin Modules
@@ -8,7 +8,8 @@ description: Use when implementing or refactoring features in apps/dashboard/src
 ## Scope
 
 - Location: `apps/dashboard/src/modules/*`
-- Goal: keep feature logic modular and predictable across API calls, hooks, and UI layers.
+- Goal: keep feature logic modular and predictable across API calls, hooks, context, and UI layers.
+- Current starter modules are `auth` and `user-profile`. New modules should follow the same structure unless there is a clear reason not to.
 
 ## Preferred module layout
 
@@ -27,14 +28,11 @@ apps/dashboard/src/modules/<domain>/
 ## API layer rules (`api/`)
 
 - API functions should call `makeApiRequest` from `apps/dashboard/src/lib/api-client.ts`.
-- Mark server-side request files with `"use server"` where required by Next server actions.
 - In `apps/dashboard`, do not use `*Dto` types from `@repo/types`.
 - Treat `*Dto` types as server/module-layer shapes, not admin transport contracts.
 - For admin API functions and hooks, use the HTTP/admin contracts from `@repo/types` instead:
   - `Admin*` entities
   - `Admin*Response`
-  - `Admin*ListResponse`
-  - `Admin*Params`
   - `*Input`
 - Keep API files focused on transport only (method/path/data/params), not view logic.
 
@@ -53,14 +51,9 @@ apps/dashboard/src/modules/<domain>/
 
 ## Routing and access patterns
 
-- Organization dashboard access uses `validateOrgDashboardAccess`.
-- Location-scoped routes validate access via `validateLocationAccess(location_id)`.
-- Location context is route-driven through `[location_id]` and `useLocationId`.
-
-## Legacy areas
-
-- `components_deprecated` under catalog is legacy. Do not add new code there.
-- New files should be kebab-case even if nearby legacy files are not.
+- Dashboard access uses `validate-dashboard-access.ts`.
+- The starter dashboard is workspace-scoped, not location-scoped.
+- Route groups under `app/(dashboard)/(workspace)` are internal Next.js grouping only; do not treat them as domain concepts.
 
 ## New feature checklist
 

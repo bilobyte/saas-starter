@@ -12,8 +12,8 @@ Project conventions are split into focused skills in `.agents/skills/`:
 | [admin-modules](skills/admin-modules/SKILL.md) | Feature module conventions for `apps/dashboard/src/modules` |
 | [api-backend](skills/api-backend/SKILL.md) | NestJS channel/controller/guard conventions in `apps/api` |
 | [modules-package](skills/modules-package/SKILL.md) | Reusable domain service/repository patterns in `@repo/modules` |
-| [database](skills/database/SKILL.md) | Drizzle schema, migration, SQL policy/function workflows |
-| [admin-ui](skills/admin-ui/SKILL.md) | Admin UI workflow router; load targeted references like drawers |
+| [database](skills/database/SKILL.md) | Drizzle schema, migration, and seed-script conventions |
+| [admin-ui](skills/admin-ui/SKILL.md) | Admin UI router; load targeted references like drawers |
 
 ## Canonical Source Paths
 
@@ -29,7 +29,6 @@ Project conventions are split into focused skills in `.agents/skills/`:
   - `packages/modules`
   - `packages/database`
   - `packages/utils`
-  - `packages/ui`
 
 ## Fast Checks
 

@@ -8,7 +8,7 @@ description: Use when creating or renaming files and folders to keep naming, suf
 ## Default rule
 
 - Use `kebab-case` for new files and folders.
-- Keep names descriptive and role-based (for example `products.controller.ts`, `location-context.tsx`).
+- Keep names descriptive and role-based (for example `user-profile.controller.ts`, `auth-context.tsx`).
 
 ## Common suffix patterns
 
@@ -29,12 +29,9 @@ description: Use when creating or renaming files and folders to keep naming, suf
 
 ## Existing exceptions (do not copy for new files)
 
-- Legacy PascalCase content exists under `apps/dashboard/src/modules/catalog/components_deprecated/`.
 - Current non-kebab filenames outside deprecated folders are:
   - `apps/dashboard/src/app/(auth)/login/_components/LoginForm.tsx`
-  - `apps/dashboard/src/app/(auth)/login/_components/SetupForm.tsx`
   - `apps/dashboard/src/components/providers/ReactQueryProvider.tsx`
-  - `apps/dashboard/src/modules/location/components/CreateLocationForm.tsx`
 
 ## Verification command
 
@@ -42,6 +39,6 @@ Use this to spot newly introduced uppercase filenames:
 
 ```bash
 find apps packages -path '*/src/*' -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' \) \
-  | rg -v 'components_deprecated|dist|\.next|node_modules' \
+  | rg -v 'dist|\.next|node_modules' \
   | rg '[A-Z]'
 ```

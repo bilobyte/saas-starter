@@ -1,6 +1,6 @@
 ---
 name: modules-package
-description: Use when implementing or refactoring reusable backend domain logic in packages/modules, including service/repository/module/workflow patterns.
+description: Use when implementing or refactoring reusable backend domain logic in packages/modules, including service/repository/module patterns.
 ---
 
 # Repo Modules Package
@@ -23,7 +23,9 @@ packages/modules/src/<domain>/
   index.ts
 ```
 
-Catalog currently uses expanded `services/`, `repositories/`, and `workflows/` subfolders; follow existing domain pattern when extending it.
+Current starter domains are intentionally small:
+- `auth`
+- `user-profile`
 
 ## Repository conventions
 
@@ -39,7 +41,7 @@ Catalog currently uses expanded `services/`, `repositories/`, and `workflows/` s
 - Keep mapping logic in `mappers.ts` (or dedicated mapper files), not inline in controllers.
 - Do **not** use channel-scoped prefixed HTTP types (`Admin*`, `Public*`, etc.) inside `packages/modules`.
 - In `packages/modules`, use shared/common contracts (non-prefixed DTO/query types) from `@repo/types`.
-- Prefixed request/response contracts are for app/channel layers (`apps/api`, `apps/dashboard`, `apps/mobile`) only.
+- Prefixed request/response contracts are for app/channel layers (`apps/api`, `apps/dashboard`) only.
 
 ## Module wiring conventions
 
@@ -47,11 +49,10 @@ Catalog currently uses expanded `services/`, `repositories/`, and `workflows/` s
 - Domain package `index.ts` should export module/service/repo/mappers intentionally.
 - Root `packages/modules/src/index.ts` should only export stable public entry points.
 
-## Workflow conventions (skip for now and don't use anywhere)
+## Workflow conventions
 
-- Workflows are built on the repo workflow layer when present, through helpers in `common/workflow-helpers`.
-- Use `nestStep` and `nestWorkflow` for steps that need `ModulesContainer`.
-- Keep workflow steps deterministic and side-effect boundaries explicit (for example event emission steps).
+- The starter does not currently include a workflow package or workflow helpers.
+- Do not add workflow-specific abstractions inside `packages/modules` unless that package is reintroduced deliberately.
 
 ## Change checklist
 

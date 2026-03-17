@@ -13,7 +13,7 @@ Load only the reference file needed for the current UI task to preserve context.
 ## Reference Routing
 
 - For drawer implementation or refactors, load `references/drawers.md`.
-- `references/buttons.md`
+- For button-specific patterns, load `references/buttons.md`.
 - For non-drawer UI work, stay in this file unless additional references are added.
 - Do not load all references by default.
 

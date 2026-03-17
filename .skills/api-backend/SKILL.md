@@ -1,6 +1,6 @@
 ---
 name: api-backend
-description: Use when adding or refactoring NestJS endpoints in apps/api/src/channels, including guards, controller contracts, mapper boundaries, and endpoint workflow.
+description: Use when adding or refactoring NestJS endpoints in apps/api/src/channels, including guards, controller contracts, mapper boundaries, and channel wiring.
 ---
 
 # Repo API Backend
@@ -13,8 +13,12 @@ description: Use when adding or refactoring NestJS endpoints in apps/api/src/cha
 ## Channel structure
 
 - `channels/admin`: authenticated admin endpoints and access control.
-- `channels/public`: public catalog/location endpoints.
-- `channels/mobile`: reserved for mobile-specific API surface.
+- `channels/public`: public/auth entrypoints.
+
+Current starter coverage is intentionally small:
+- `admin/auth`
+- `admin/user-profile`
+- `public/auth`
 
 Keep channel modules focused on orchestration; reusable domain logic belongs in `packages/modules`.
 
@@ -22,8 +26,8 @@ Keep channel modules focused on orchestration; reusable domain logic belongs in 
 
 - Global guard: `SupabaseAuthnGuard` (registered as `APP_GUARD` in `authn/authn.module.ts`).
 - Use `@Public()` for endpoints that skip bearer-token auth.
-- Use channel-specific guards for authorization concerns (for example `AdminLocationGuard`, `OwnerGuard`).
-- Location-scoped endpoints should require `x-location-id` where applicable.
+- Keep authorization checks thin and surface-specific.
+- The starter does not use location-scoped headers or location membership guards.
 
 ## Controller conventions
 

@@ -1,6 +1,6 @@
 ---
 name: test-writing
-description: Use when writing or refactoring tests in this repo, especially Jest specs in `packages/modules`, DB-backed integration tests, or tests that need deterministic seeded data. Trigger on requests to add, fix, review, or standardize tests, including cases where tests should reuse the seeded location instead of creating new locations.
+description: Use when writing or refactoring tests in this repo, especially Jest specs in `packages/modules`, DB-backed integration tests, or tests that rely on deterministic seeded data.
 ---
 
 # Repo Test Writing
@@ -19,11 +19,9 @@ description: Use when writing or refactoring tests in this repo, especially Jest
 
 ## DB-Backed Test Rules
 
-- Reuse seeded deterministic data before creating new org/location rows.
-- For location-scoped tests, use the seeded location UUID from `packages/database/scripts/seeds/seed-location.ts`:
-  - `00000000-0000-0000-0000-000000000000`
-- Do not create a new location in the test unless the test is explicitly about location creation behavior.
-- Scope cleanup to the rows created by the test itself; do not delete the seeded location.
+- Reuse deterministic seeded data before creating new rows where practical.
+- The current starter seed path is admin/user-profile oriented, not organization/location oriented.
+- Scope cleanup to the rows created by the test itself; do not wipe shared seeded data.
 - If the test requires a live DB, expect `DATABASE_URL` to be present in the environment that runs Jest.
 
 ## Repo-Specific Pattern
@@ -32,15 +30,12 @@ description: Use when writing or refactoring tests in this repo, especially Jest
   - instantiate the real repo/service where practical
   - use `DatabaseService` for DB-backed specs
   - assert both service output and persisted DB state when the behavior spans multiple tables
-- For split catalog entities, verify both layers when relevant:
-  - definition table row
-  - operational table row
 
 ## Workflow
 
 1. Read the target file and one nearby test or related implementation file.
 2. Decide whether the test is unit or DB-backed integration.
-3. Reuse deterministic seeded IDs first, especially the seeded location UUID.
+3. Reuse deterministic seeded IDs first when they exist.
 4. Write the smallest meaningful scenario set:
    - happy path
    - key mutation/update behavior
@@ -62,7 +57,6 @@ git diff --check
 
 ## Avoid
 
-- Creating ad hoc locations when the seeded one is enough.
 - Broad full-package test runs before the target spec compiles.
 - Mixing unit-test mocking style into DB-backed integration specs.
 - Leaving the reason for skipped DB tests implicit.
