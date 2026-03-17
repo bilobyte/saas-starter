@@ -1,17 +1,22 @@
-- Objective: align all local `SKILL.md` files with the actual starter monorepo instead of the source project they were copied from
+- Objective: rename the frontend app identity from `dashboard` back to `admin` across folder paths, package names, scripts, docs, and internal app naming
 - Active skills:
   - architecture
-  - skill-creator
+  - admin-modules
+  - file-naming
 - Decisions made:
-  - skills should describe the current reduced starter only: dashboard + api + database + modules + types + utils
-  - removed stale assumptions about mobile app shipping, workflow package availability, location/org/catalog domains, and deleted packages
-  - kept mobile skill as a dormant "only if reintroduced" guide rather than deleting it
+  - the app folder is now `apps/admin`
+  - the workspace package name is now `@repo/admin`
+  - root scripts now use `dev:admin`
+  - internal route group/layout/guard/storage naming was aligned to `admin`
 - Files changed:
+  - `apps/admin/**`
+  - `package.json`
+  - `README.md`
   - `.agents/overview.md`
-  - `.skills/*.md`
+  - relevant skill docs
+  - `pnpm-lock.yaml`
 - Remaining tasks:
-  - optionally clean stale wording in `.skills/*/agents/openai.yaml` metadata
-  - optionally fix current code/type mismatches such as `packages/types/src/http/user-profile/common.ts`
+  - stage the directory move and commit it
 - Open questions/risks:
-  - some UI-facing skill metadata files still mention old concepts even though the SKILL.md files are now aligned
-- Exact next step: summarize the skill audit and note the remaining non-SKILL metadata cleanup opportunity
+  - none found after `pnpm typecheck` and `pnpm build`
+- Exact next step: commit and push the admin rename once requested

@@ -1,1 +1,0 @@
-export const STORAGE_KEY_LAST_VISITED_ROUTE_DASHBOARD = "starter_last_visited_route_dashboard";

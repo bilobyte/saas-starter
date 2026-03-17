@@ -1,20 +1,20 @@
 ---
 name: admin-modules
-description: Use when implementing or refactoring features in apps/dashboard/src/modules, including api/hooks/components/context structure and dashboard module conventions.
+description: Use when implementing or refactoring features in apps/admin/src/modules, including api/hooks/components/context structure and admin module conventions.
 ---
 
 # Repo Admin Modules
 
 ## Scope
 
-- Location: `apps/dashboard/src/modules/*`
+- Location: `apps/admin/src/modules/*`
 - Goal: keep feature logic modular and predictable across API calls, hooks, context, and UI layers.
 - Current starter modules are `auth` and `user-profile`. New modules should follow the same structure unless there is a clear reason not to.
 
 ## Preferred module layout
 
 ```txt
-apps/dashboard/src/modules/<domain>/
+apps/admin/src/modules/<domain>/
   api/
   hooks/
   components/
@@ -27,8 +27,8 @@ apps/dashboard/src/modules/<domain>/
 
 ## API layer rules (`api/`)
 
-- API functions should call `makeApiRequest` from `apps/dashboard/src/lib/api-client.ts`.
-- In `apps/dashboard`, do not use `*Dto` types from `@repo/types`.
+- API functions should call `makeApiRequest` from `apps/admin/src/lib/api-client.ts`.
+- In `apps/admin`, do not use `*Dto` types from `@repo/types`.
 - Treat `*Dto` types as server/module-layer shapes, not admin transport contracts.
 - For admin API functions and hooks, use the HTTP/admin contracts from `@repo/types` instead:
   - `Admin*` entities
@@ -51,9 +51,9 @@ apps/dashboard/src/modules/<domain>/
 
 ## Routing and access patterns
 
-- Dashboard access uses `validate-dashboard-access.ts`.
-- The starter dashboard is workspace-scoped, not location-scoped.
-- Route groups under `app/(dashboard)/(workspace)` are internal Next.js grouping only; do not treat them as domain concepts.
+- Admin app access uses `validate-admin-access.ts`.
+- The starter admin app is workspace-scoped, not location-scoped.
+- Route groups under `app/(admin)/(workspace)` are internal Next.js grouping only; do not treat them as domain concepts.
 
 ## New feature checklist
 

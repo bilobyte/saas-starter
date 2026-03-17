@@ -7,7 +7,7 @@ type Params = {
 }
 
 // todo: improve
-export async function validateDashboardAccess(params?: Params) {
+export async function validateAdminAccess(params?: Params) {
   const { data: { user } } = await getServerAuthUser();
 
   if (!user) redirect("/login");

@@ -9,7 +9,7 @@ Project conventions are split into focused skills in `.agents/skills/`:
 | [architecture](skills/architecture/SKILL.md) | Monorepo layers, boundaries, and cross-package feature flow |
 | [file-naming](skills/file-naming/SKILL.md) | File/folder naming rules, suffix patterns, and legacy exceptions |
 | [types-package](skills/types-package/SKILL.md) | DTO + HTTP contract conventions in `@repo/types` |
-| [admin-modules](skills/admin-modules/SKILL.md) | Feature module conventions for `apps/dashboard/src/modules` |
+| [admin-modules](skills/admin-modules/SKILL.md) | Feature module conventions for `apps/admin/src/modules` |
 | [api-backend](skills/api-backend/SKILL.md) | NestJS channel/controller/guard conventions in `apps/api` |
 | [modules-package](skills/modules-package/SKILL.md) | Reusable domain service/repository patterns in `@repo/modules` |
 | [database](skills/database/SKILL.md) | Drizzle schema, migration, and seed-script conventions |
@@ -22,7 +22,7 @@ Project conventions are split into focused skills in `.agents/skills/`:
   - `turbo.json`
   - `pnpm-workspace.yaml`
 - Apps:
-  - `apps/dashboard`
+  - `apps/admin`
   - `apps/api`
 - Shared packages:
   - `packages/types`

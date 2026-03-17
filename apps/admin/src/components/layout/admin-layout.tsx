@@ -4,14 +4,14 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { BreadcrumbsProvider } from "@/components/layout/breadcrumbs/breadcrumbs-context";
 import TopBar from "@/components/layout/top-bar";
 
-interface DashboardLayoutProps {
+interface AdminLayoutProps {
     children: React.ReactNode;
     sidebar: React.ReactNode;
 }
 /**
  * Use this in layout.tsx
 */
-const DashboardLayout = ({ children, sidebar }: DashboardLayoutProps) => {
+const AdminLayout = ({ children, sidebar }: AdminLayoutProps) => {
     return (
         <BreadcrumbsProvider>
             <SidebarProvider>
@@ -29,4 +29,4 @@ const DashboardLayout = ({ children, sidebar }: DashboardLayoutProps) => {
     );
 }
 
-export default DashboardLayout;
+export default AdminLayout;
