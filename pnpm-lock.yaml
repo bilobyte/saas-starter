@@ -8,7 +8,7 @@ importers:
 
   .:
     devDependencies:
-      '@starter/tsconfig':
+      '@repo/tsconfig':
         specifier: workspace:*
         version: link:packages/tsconfig
       rimraf:
@@ -38,10 +38,10 @@ importers:
       '@nestjs/platform-express':
         specifier: ^11.0.1
         version: 11.1.13(@nestjs/common@11.1.13(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.13)
-      '@starter/database':
+      '@repo/database':
         specifier: workspace:*
         version: link:../../packages/database
-      '@starter/modules':
+      '@repo/modules':
         specifier: workspace:*
         version: link:../../packages/modules
       '@supabase/supabase-js':
@@ -81,7 +81,7 @@ importers:
       '@nestjs/testing':
         specifier: ^11.0.1
         version: 11.1.13(@nestjs/common@11.1.13(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.13)(@nestjs/platform-express@11.1.13)
-      '@starter/types':
+      '@repo/types':
         specifier: workspace:*
         version: link:../../packages/types
       '@swc/cli':
@@ -268,7 +268,7 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
     devDependencies:
-      '@starter/types':
+      '@repo/types':
         specifier: workspace:*
         version: link:../../packages/types
       '@tailwindcss/postcss':
@@ -326,10 +326,10 @@ importers:
       '@nestjs/event-emitter':
         specifier: ^3.0.0
         version: 3.0.1(@nestjs/common@11.1.13(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.13)
-      '@starter/database':
+      '@repo/database':
         specifier: workspace:*
         version: link:../database
-      '@starter/utils':
+      '@repo/utils':
         specifier: workspace:*
         version: link:../utils
       dotenv:
@@ -345,7 +345,7 @@ importers:
       '@nestjs/core':
         specifier: ^11.0.1
         version: 11.1.13(@nestjs/common@11.1.13(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@starter/types':
+      '@repo/types':
         specifier: workspace:*
         version: link:../types
       '@supabase/supabase-js':
@@ -386,7 +386,7 @@ importers:
 
   packages/utils:
     dependencies:
-      '@starter/types':
+      '@repo/types':
         specifier: workspace:*
         version: link:../types
 

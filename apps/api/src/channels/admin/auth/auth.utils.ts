@@ -1,5 +1,5 @@
 import { RequestUser } from "@/authn/types/authn.types";
-import { AdminRoles } from "@starter/types";
+import { AdminRoles } from "@repo/types";
 import { AuthUser } from "@supabase/supabase-js";
 
 export function isAdmin(user: AuthUser | RequestUser) {

@@ -1,4 +1,4 @@
-import { AdminRoles, AuthUser } from "@starter/types";
+import { AdminRoles, AuthUser } from "@repo/types";
 
 export function getRole(user: AuthUser) {
     return user.app_metadata.role;

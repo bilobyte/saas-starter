@@ -1,5 +1,5 @@
 {
-    "name": "@starter/modules",
+    "name": "@repo/modules",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -41,15 +41,15 @@
         }
     },
     "dependencies": {
-        "@starter/database": "workspace:*",
-        "@starter/utils": "workspace:*",
+        "@repo/database": "workspace:*",
+        "@repo/utils": "workspace:*",
         "dotenv": "^17.2.4"
     },
     "devDependencies": {
         "@nestjs/common": "^11.0.1",
         "@nestjs/config": "^4.0.2",
         "@nestjs/core": "^11.0.1",
-        "@starter/types": "workspace:*",
+        "@repo/types": "workspace:*",
         "@supabase/supabase-js": "^2.89.0",
         "@types/express": "^5.0.6",
         "@types/jest": "^29.5.14",

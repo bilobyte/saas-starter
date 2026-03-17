@@ -1,4 +1,4 @@
-# @starter/types
+# @repo/types
 
 ## Folder Structure
 

@@ -1,5 +1,5 @@
-import { UserProfileRow } from "@starter/database";
-import { UserProfileDto } from "@starter/types";
+import { UserProfileRow } from "@repo/database";
+import { UserProfileDto } from "@repo/types";
 
 export function toUserProfileDto(row: UserProfileRow): UserProfileDto {
     return {

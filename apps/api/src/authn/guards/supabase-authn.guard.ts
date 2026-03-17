@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from
 import { Reflector } from "@nestjs/core";
 import { IS_PUBLIC_KEY } from "../decorators/public.decorator";
 import { Request } from "express";
-import { SupabaseService } from "@starter/modules";
+import { SupabaseService } from "@repo/modules";
 import { SupabaseClient } from "@supabase/supabase-js";
 
 /**

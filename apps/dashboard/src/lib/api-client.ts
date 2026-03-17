@@ -1,7 +1,7 @@
 import "server-only";
 
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
-import { ApiError, ApiResponse, BaseApiErrorCode } from "@starter/types";
+import { ApiError, ApiResponse, BaseApiErrorCode } from "@repo/types";
 import { getSupabaseServerClient } from "./supabase/server-client";
 
 // ============================================================

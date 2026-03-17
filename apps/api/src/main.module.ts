@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AdminModule } from './channels/admin/admin.module';
 import { AuthnModule } from './authn/authn.module';
 import { PublicModule } from './channels/public/public.module';
-import { DatabaseModule } from '@starter/modules';
+import { DatabaseModule } from '@repo/modules';
 
 @Module({
   imports: [

@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { AuthModule } from "@starter/modules";
+import { AuthModule } from "@repo/modules";
 import { PublicAuthController } from "./public-auth.controller";
 import { PublicAuthService } from "./public-auth.service";
 

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { UserProfileRepo } from './user-profile.repo';
-import { CreateUserProfileDto, UpdateUserProfileDto, UserProfileDto } from '@starter/types';
+import { CreateUserProfileDto, UpdateUserProfileDto, UserProfileDto } from '@repo/types';
 import { toUserProfileDto } from './mappers';
 
 @Injectable()

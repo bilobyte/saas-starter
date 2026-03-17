@@ -6,7 +6,7 @@ import {
     Logger,
 } from "@nestjs/common";
 import { Response } from "express";
-import type { BaseApiErrorCode, ApiError } from "@starter/types";
+import type { BaseApiErrorCode, ApiError } from "@repo/types";
 
 const STATUS_TO_CODE: Record<number, BaseApiErrorCode> = {
     400: "VALIDATION_ERROR",

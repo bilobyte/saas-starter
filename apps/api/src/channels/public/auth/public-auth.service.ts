@@ -5,13 +5,13 @@ import {
     InternalServerErrorException,
     UnauthorizedException,
 } from "@nestjs/common";
-import { AuthUserService } from "@starter/modules";
+import { AuthUserService } from "@repo/modules";
 import {
     LoginErrorCode,
     PublicAuthResponse,
     PublicLoginInput,
     PublicSignupInput,
-} from "@starter/types";
+} from "@repo/types";
 
 @Injectable()
 export class PublicAuthService {

@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { UserProfileModule } from '@starter/modules';
+import { UserProfileModule } from '@repo/modules';
 import { AdminUserProfileController } from './user-profile.controller';
 
 @Module({

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getMyProfile } from "../api";
 import { PROFILE_KEYS } from "./keys";
-import type { AdminUserProfile } from "@starter/types";
+import type { AdminUserProfile } from "@repo/types";
 
 export function useMyProfile() {
     return useQuery({

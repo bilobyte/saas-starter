@@ -49,4 +49,4 @@ touch \
 - API functions live in `api/` and use `makeApiRequest` from `apps/dashboard/src/lib/api-client.ts`.
 - Hooks in `hooks/` wrap API calls and are the only place to use React Query.
 - UI should consume hooks, not API functions directly (unless a server action is required).
-- Shared HTTP and DB types live in `@starter/types`. Keep `types.ts` for UI/local types only.
+- Shared HTTP and DB types live in `@repo/types`. Keep `types.ts` for UI/local types only.

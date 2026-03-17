@@ -14,7 +14,7 @@ It keeps the platform structure that was already working well:
 
 ## Current State
 
-The workspace identity has been renamed to `@starter/*` and the repository has been copied into a clean git repo.
+The workspace identity has been renamed to `@repo/*` and the repository has been copied into a clean git repo.
 
 This is still a source-derived scaffold, not a fully domain-neutral starter yet. Restaurant-specific modules, copy, schemas, and seed data are still present and should be extracted or replaced incrementally.
 

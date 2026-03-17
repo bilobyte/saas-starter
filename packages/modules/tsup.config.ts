@@ -11,5 +11,5 @@ export default defineConfig({
     splitting: false,
     treeshake: true,
     bundle: true,
-    external: ["@nestjs/*", "rxjs", "reflect-metadata", "@supabase/*", "drizzle-orm", "@starter/*"]
+    external: ["@nestjs/*", "rxjs", "reflect-metadata", "@supabase/*", "drizzle-orm", "@repo/*"]
 });

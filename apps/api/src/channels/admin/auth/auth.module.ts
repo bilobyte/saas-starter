@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { AdminAuthController } from "./auth.controller";
 import { AdminAuthService } from "./auth.service";
-import { AuthModule } from "@starter/modules";
+import { AuthModule } from "@repo/modules";
 
 @Module({
     imports: [

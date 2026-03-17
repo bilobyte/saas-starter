@@ -1,7 +1,7 @@
 import { SupabaseService } from "@/database";
 import { UserProfileService } from "@/user-profile";
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
-import { AdminRoles, CreateUserDto } from "@starter/types";
+import { AdminRoles, CreateUserDto } from "@repo/types";
 import { AuthUser, SupabaseClient } from "@supabase/supabase-js";
 
 @Injectable()

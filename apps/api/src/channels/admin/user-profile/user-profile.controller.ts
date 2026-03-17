@@ -1,9 +1,9 @@
 import { Controller, Get, Body, Put, Param, Patch } from '@nestjs/common';
 import { ReqUser } from '@/authn/decorators/user.decorator';
 import { RequestUser } from '@/authn/types/authn.types';
-import { AdminUserProfileResponse, AdminUserProfileUpdateInput } from '@starter/types';
+import { AdminUserProfileResponse, AdminUserProfileUpdateInput } from '@repo/types';
 import { toAdminUserProfile } from './mappers';
-import { UserProfileService } from '@starter/modules';
+import { UserProfileService } from '@repo/modules';
 
 @Controller('admin/profiles')
 export class AdminUserProfileController {

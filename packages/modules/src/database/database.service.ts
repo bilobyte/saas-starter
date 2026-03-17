@@ -1,5 +1,5 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
-import { type Database, createDb, createPostgresClient, PostgresClient } from "@starter/database";
+import { type Database, createDb, createPostgresClient, PostgresClient } from "@repo/database";
 
 @Injectable()
 export class DatabaseService implements OnModuleDestroy {

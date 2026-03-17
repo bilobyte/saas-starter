@@ -32,7 +32,7 @@ import { Settings, LogOut, MoreHorizontal, UserIcon } from "lucide-react";
 
 import { useMyProfile } from "@/modules/user-profile/hooks";
 import { useProfileDialog } from "@/modules/user-profile/context";
-import type { AdminUserProfile } from "@starter/types";
+import type { AdminUserProfile } from "@repo/types";
 
 function getInitials(user?: Partial<AdminUserProfile> | null) {
     const display = (user?.display_name ?? "").trim();

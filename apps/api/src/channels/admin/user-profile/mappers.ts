@@ -1,4 +1,4 @@
-import { AdminUserProfile, UserProfileDto } from "@starter/types";
+import { AdminUserProfile, UserProfileDto } from "@repo/types";
 
 export function toAdminUserProfile(profile: UserProfileDto): AdminUserProfile {
     return {

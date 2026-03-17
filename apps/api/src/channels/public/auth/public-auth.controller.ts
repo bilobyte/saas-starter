@@ -4,7 +4,7 @@ import {
     PublicAuthResponse,
     PublicLoginInput,
     PublicSignupInput,
-} from "@starter/types";
+} from "@repo/types";
 import { PublicAuthService } from "./public-auth.service";
 
 @Public()

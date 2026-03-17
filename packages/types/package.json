@@ -1,5 +1,5 @@
 {
-    "name": "@starter/types",
+    "name": "@repo/types",
     "version": "0.0.0",
     "private": true,
     "main": "./dist/index.js",

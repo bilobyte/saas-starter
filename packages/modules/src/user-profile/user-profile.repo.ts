@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '@/database';
-import { UserProfileRow, UserProfileUpdate, userProfileTable, eq } from '@starter/database';
+import { UserProfileRow, UserProfileUpdate, userProfileTable, eq } from '@repo/database';
 import { RepositoryError } from '@/common/repository-error';
-import { CreateUserProfileDto } from '@starter/types';
+import { CreateUserProfileDto } from '@repo/types';
 
 @Injectable()
 export class UserProfileRepo {

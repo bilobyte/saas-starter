@@ -1,5 +1,5 @@
 {
-  "name": "@starter/dashboard",
+  "name": "@repo/dashboard",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -53,7 +53,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@starter/types": "workspace:*",
+    "@repo/types": "workspace:*",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "19.2.3",
