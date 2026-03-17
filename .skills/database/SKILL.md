@@ -3,7 +3,7 @@ name: database
 description: Use when changing schema, migrations, SQL policies/functions, or seed scripts in packages/database.
 ---
 
-# RMS Database
+# Repo Database
 
 ## Scope
 

@@ -3,7 +3,7 @@ name: file-naming
 description: Use when creating or renaming files and folders to keep naming, suffixes, and legacy exceptions consistent across apps and packages.
 ---
 
-# RMS File Naming
+# Repo File Naming
 
 ## Default rule
 

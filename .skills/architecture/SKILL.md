@@ -1,9 +1,9 @@
 ---
 name: architecture
-description: Use when adding or refactoring cross-package features in restaurant-system-2; defines monorepo layer boundaries, data flow, and where new code belongs.
+description: Use when adding or refactoring cross-package features in this repo; defines monorepo layer boundaries, data flow, and where new code belongs.
 ---
 
-# RMS Architecture
+# Repo Architecture
 
 ## Monorepo map
 
@@ -12,21 +12,20 @@ description: Use when adding or refactoring cross-package features in restaurant
   - `apps/api`: NestJS channel/adaptor layer (`admin`, `public`, `mobile`).
   - `apps/mobile`: Expo app with module-based feature folders.
 - Packages:
-  - `packages/types`: shared DTOs and HTTP contracts (`@starter/types`).
-  - `packages/database`: Drizzle schema/client/migrations/scripts (`@starter/database`).
-  - `packages/modules`: reusable backend domain services/repos/workflows (`@starter/modules`).
-  - `packages/workflow`: workflow engine primitives (`@starter/workflow`).
-  - `packages/utils`: shared helpers (`@starter/utils`).
+  - `packages/types`: shared DTOs and HTTP contracts (`@repo/types`).
+  - `packages/database`: Drizzle schema/client/migrations/scripts (`@repo/database`).
+  - `packages/modules`: reusable backend domain services/repos (`@repo/modules`).
+  - `packages/utils`: shared helpers (`@repo/utils`).
   - `packages/ui`: shared UI assets (currently icons/resources).
   - `packages/tsconfig`: shared TypeScript configs.
 
 ## Layer boundaries (keep these strict)
 
-- `@starter/types` is the API contract source of truth.
-- `@starter/database` owns table/schema definitions and DB utility exports.
-- `@starter/modules` owns reusable domain logic and repository operations.
+- `@repo/types` is the API contract source of truth.
+- `@repo/database` owns table/schema definitions and DB utility exports.
+- `@repo/modules` owns reusable domain logic and repository operations.
 - `apps/api` should stay thin: auth/guards, transport params, and response mapping.
-- `apps/dashboard` and `apps/mobile` should consume HTTP contracts from `@starter/types`, not redefine payload/response shapes locally.
+- `apps/dashboard` and `apps/mobile` should consume HTTP contracts from `@repo/types`, not redefine payload/response shapes locally.
 
 ## Feature flow for new domain behavior
 
@@ -44,7 +43,7 @@ description: Use when adding or refactoring cross-package features in restaurant
 
 ## Consistency checks before finishing
 
-- Contract names and response keys match `@starter/types`.
-- New channel controllers delegate business logic to `@starter/modules` services.
+- Contract names and response keys match `@repo/types`.
+- New channel controllers delegate business logic to `@repo/modules` services.
 - No new domain logic buried in controller methods.
 - Exports are wired through package/app `index.ts` files where that module currently uses barrels.

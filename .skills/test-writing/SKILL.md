@@ -3,7 +3,7 @@ name: test-writing
 description: Use when writing or refactoring tests in this repo, especially Jest specs in `packages/modules`, DB-backed integration tests, or tests that need deterministic seeded data. Trigger on requests to add, fix, review, or standardize tests, including cases where tests should reuse the seeded location instead of creating new locations.
 ---
 
-# RMS Test Writing
+# Repo Test Writing
 
 ## Scope
 
@@ -55,8 +55,8 @@ description: Use when writing or refactoring tests in this repo, especially Jest
 Use the narrowest command that proves the change:
 
 ```bash
-pnpm --filter @starter/modules test -- --runInBand path/to/file.int.spec.ts
-pnpm --filter @starter/modules test -- --runInBand --verbose path/to/file.int.spec.ts
+pnpm --filter @repo/modules test -- --runInBand path/to/file.int.spec.ts
+pnpm --filter @repo/modules test -- --runInBand --verbose path/to/file.int.spec.ts
 git diff --check
 ```
 

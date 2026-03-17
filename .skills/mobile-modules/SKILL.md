@@ -3,7 +3,7 @@ name: mobile-modules
 description: Use when building or refactoring feature modules in apps/mobile/src/modules, including api/hooks/context/service layering and location handling.
 ---
 
-# RMS Mobile Modules
+# Repo Mobile Modules
 
 ## Scope
 
@@ -41,13 +41,13 @@ Folders are optional; keep only what the module uses.
 
 ## Contract usage
 
-- Import request/response/entity types from `@starter/types`.
+- Import request/response/entity types from `@repo/types`.
 - Prefer current product/category contract naming for new work.
 - If touching legacy menu-item naming call sites, migrate intentionally and keep compatibility isolated to module boundaries.
 
 ## New feature checklist
 
-1. Add/update `@starter/types` contracts first.
+1. Add/update `@repo/types` contracts first.
 2. Create/extend module `api/*` functions.
 3. Add `hooks/*` and stable query keys (if remote data).
 4. Add context/service only if state must outlive a single screen.

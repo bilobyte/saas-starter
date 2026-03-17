@@ -3,7 +3,7 @@ name: types-package
 description: Use when adding or changing shared DTOs and HTTP contracts in packages/types, including exports, naming, and compatibility decisions.
 ---
 
-# RMS Types Package
+# Repo Types Package
 
 ## Scope
 
@@ -45,7 +45,7 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
   - domain-level `index.ts`
   - `packages/types/src/http/index.ts`
   - `packages/types/src/index.ts`
-- After adding files, verify exports from root package entry are reachable via `@starter/types`.
+- After adding files, verify exports from root package entry are reachable via `@repo/types`.
 
 ## Workflow for adding a new contract
 

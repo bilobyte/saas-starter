@@ -3,7 +3,7 @@ name: admin-modules
 description: Use when implementing or refactoring features in apps/dashboard/src/modules, including api/hooks/components/context structure and server-action conventions.
 ---
 
-# RMS Admin Modules
+# Repo Admin Modules
 
 ## Scope
 
@@ -28,9 +28,9 @@ apps/dashboard/src/modules/<domain>/
 
 - API functions should call `makeApiRequest` from `apps/dashboard/src/lib/api-client.ts`.
 - Mark server-side request files with `"use server"` where required by Next server actions.
-- In `apps/dashboard`, do not use `*Dto` types from `@starter/types`.
+- In `apps/dashboard`, do not use `*Dto` types from `@repo/types`.
 - Treat `*Dto` types as server/module-layer shapes, not admin transport contracts.
-- For admin API functions and hooks, use the HTTP/admin contracts from `@starter/types` instead:
+- For admin API functions and hooks, use the HTTP/admin contracts from `@repo/types` instead:
   - `Admin*` entities
   - `Admin*Response`
   - `Admin*ListResponse`
@@ -48,7 +48,7 @@ apps/dashboard/src/modules/<domain>/
 
 - Components should consume hooks/context, not call API request functions directly.
 - Use context providers for cross-page UI state (dialogs, selected entities, etc.).
-- Keep module-local `types.ts` only for UI/view-model concerns; shared contracts stay in `@starter/types`.
+- Keep module-local `types.ts` only for UI/view-model concerns; shared contracts stay in `@repo/types`.
 - If an admin-side file needs a request/response shape, prefer the HTTP contract path over DTO imports.
 
 ## Routing and access patterns
@@ -64,7 +64,7 @@ apps/dashboard/src/modules/<domain>/
 
 ## New feature checklist
 
-1. Add/update contract types in `@starter/types`.
+1. Add/update contract types in `@repo/types`.
 2. Add API functions in `modules/<domain>/api`.
 3. Add query keys + hooks in `modules/<domain>/hooks`.
 4. Consume hooks from UI components.

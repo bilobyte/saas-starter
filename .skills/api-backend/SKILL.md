@@ -3,12 +3,12 @@ name: api-backend
 description: Use when adding or refactoring NestJS endpoints in apps/api/src/channels, including guards, controller contracts, mapper boundaries, and endpoint workflow.
 ---
 
-# RMS API Backend
+# Repo API Backend
 
 ## Scope
 
 - App: `apps/api`
-- Architecture: channel/adaptor layer over reusable domain services in `@starter/modules`.
+- Architecture: channel/adaptor layer over reusable domain services in `@repo/modules`.
 
 ## Channel structure
 
@@ -27,7 +27,7 @@ Keep channel modules focused on orchestration; reusable domain logic belongs in 
 
 ## Controller conventions
 
-- Use `@starter/types` for `@Body`, `@Query`, and response signatures.
+- Use `@repo/types` for `@Body`, `@Query`, and response signatures.
 - Keep handlers thin:
   - parse/normalize request params
   - call module service
