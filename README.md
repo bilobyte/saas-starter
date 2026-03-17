@@ -1,8 +1,8 @@
 # SaaS Starter
 
-This repository is a starter monorepo derived from `/home/srv/projects/restaurant-system`.
+This repository is a reusable SaaS starter monorepo.
 
-It keeps the platform structure that was already working well:
+It includes the core platform structure:
 
 - `apps/dashboard`: Next.js admin app
 - `apps/api`: NestJS API
@@ -10,13 +10,10 @@ It keeps the platform structure that was already working well:
 - `packages/modules`: shared backend domain/services layer
 - `packages/types`: shared DTO and HTTP types
 - `packages/utils`: shared utilities
-- `packages/workflow`: workflow helpers
 
 ## Current State
 
-The workspace identity has been renamed to `@repo/*` and the repository has been copied into a clean git repo.
-
-This is still a source-derived scaffold, not a fully domain-neutral starter yet. Restaurant-specific modules, copy, schemas, and seed data are still present and should be extracted or replaced incrementally.
+The workspace identity uses the `@repo/*` scope and the starter is focused on reusable auth, user-profile, dashboard, API, and database foundations.
 
 ## Workspace
 
@@ -27,9 +24,8 @@ pnpm dev:dashboard
 pnpm dev:api
 ```
 
-## Suggested Next Cleanup
+## Suggested Next Steps
 
-- Replace restaurant-specific copy in admin and mobile apps
-- Extract generic auth, organization, membership, and media foundations
-- Replace remaining restaurant-specific copy with neutral starter copy
-- Rework database schema and seed scripts into neutral starter defaults
+- Extend the starter with your own domain modules
+- Add environment-specific deployment and infrastructure docs
+- Add example onboarding or seed data for your target product
