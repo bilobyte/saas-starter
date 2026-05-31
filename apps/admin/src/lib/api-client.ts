@@ -154,12 +154,10 @@ export async function makeApiRequest<
         const response = await apiClient.request<TData>(config);
 
         return {
-            ok: true,
             data: response.data,
         };
     } catch (error) {
         return {
-            ok: false,
             error: handleApiError<TErrorCode>(error),
         };
     }

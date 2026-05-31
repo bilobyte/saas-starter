@@ -1,0 +1,39 @@
+{
+  "name": "@repo/constants",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./header-keys": {
+      "types": "./dist/header-keys.d.ts",
+      "import": "./dist/header-keys.js",
+      "require": "./dist/header-keys.cjs"
+    },
+    "./channels": {
+      "types": "./dist/channels.d.ts",
+      "import": "./dist/channels.js",
+      "require": "./dist/channels.cjs"
+    },
+    "./user-roles": {
+      "types": "./dist/user-roles.d.ts",
+      "import": "./dist/user-roles.js",
+      "require": "./dist/user-roles.cjs"
+    },
+    "./principals": {
+      "types": "./dist/principals.d.ts",
+      "import": "./dist/principals.js",
+      "require": "./dist/principals.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "rimraf": "^5.0.5",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -22,7 +22,8 @@
         "clean": "rimraf dist"
     },
     "dependencies": {
-        "@supabase/supabase-js": "^2.89.0"
+        "@supabase/supabase-js": "^2.89.0",
+        "@repo/constants": "workspace:*"
     },
     "devDependencies": {}
 }

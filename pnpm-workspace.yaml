@@ -12,3 +12,5 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - supabase
+
+# nodeLinker: hoisted # this solved the dep issues with expo

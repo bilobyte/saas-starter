@@ -41,7 +41,7 @@ export default function SettingsProfilePage() {
         const loadProfile = async () => {
             setIsLoading(true);
             const result = await getMyProfile();
-            if (result.ok) {
+            if (!result.error) {
                 reset({
                     display_name: result.data.profile.display_name ?? "",
                     phone: result.data.profile.phone ?? "",
@@ -61,7 +61,7 @@ export default function SettingsProfilePage() {
         setSuccess(null);
         setError(null);
         const result = await updateMyProfile(data);
-        if (result.ok) {
+        if (!result.error) {
             setSuccess("Profil wurde aktualisiert.");
             await refetchUser();
         } else {

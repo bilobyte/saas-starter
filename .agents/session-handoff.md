@@ -1,22 +1,27 @@
-- Objective: rename the frontend app identity from `dashboard` back to `admin` across folder paths, package names, scripts, docs, and internal app naming
+- Objective: align removed `ok` API response contract and update constants package wiring after constants cleanup
 - Active skills:
   - architecture
-  - admin-modules
-  - file-naming
+  - types-package
 - Decisions made:
-  - the app folder is now `apps/admin`
-  - the workspace package name is now `@repo/admin`
-  - root scripts now use `dev:admin`
-  - internal route group/layout/guard/storage naming was aligned to `admin`
+  - `ApiResponse` client wrappers now use `{ data } | { error }` with no `ok`
+  - API exception responses now return raw `ApiError` shape
+  - `packages/constants` is renamed to `@repo/constants` and exports remaining constants
+  - `user-roles` remains as an open starter extension point with `Record<string, string>`
+  - starter channels are generic: `public`, `admin`, `api`, `webhook`
+  - context types no longer import removed constants; they use local literal/string types
 - Files changed:
-  - `apps/admin/**`
-  - `package.json`
-  - `README.md`
-  - `.agents/overview.md`
-  - relevant skill docs
-  - `pnpm-lock.yaml`
+  - `.agents/session-handoff.md`
+  - `apps/admin/src/lib/api-client.ts`
+  - `apps/admin/src/app/(admin)/(workspace)/(settings)/settings/profile/page.tsx`
+  - `apps/api/src/common/filters/all-exception.filter.ts`
+  - `apps/api/src/channels/public/auth/public-auth.controller.spec.ts`
+  - `packages/constants/**`
+  - `packages/types/src/context/**`
+  - `packages/types/src/dtos/common.ts`
+  - `packages/types/src/index.ts`
 - Remaining tasks:
-  - stage the directory move and commit it
+  - review whether `packages/constants` should remain as a separate package or be folded into `@repo/types`
 - Open questions/risks:
-  - none found after `pnpm typecheck` and `pnpm build`
-- Exact next step: commit and push the admin rename once requested
+  - `CLAUDE.md`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, and the original `ApiResponse` edit were pre-existing/user changes
+  - `UserRole` and `AppName` are intentionally broad `string` types for starter flexibility
+- Exact next step: run focused tests if desired; `pnpm typecheck` already passes

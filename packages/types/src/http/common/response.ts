@@ -28,13 +28,9 @@ export type ApiError<Code extends BaseApiErrorCode = BaseApiErrorCode, Details =
 // This is used in api-client.ts in web and mobile
 // So there is no need to use this again somewhere
 export type ApiResponse<Success, Code extends BaseApiErrorCode = BaseApiErrorCode, Details = unknown> = {
-    /** @deprecated use error instead */
-    ok: true;
     data: Success;
     error?: never;
 } | {
-    /** @deprecated use error instead */
-    ok: false;
     data?: never;
     error: ApiError<Code, Details>;
 }

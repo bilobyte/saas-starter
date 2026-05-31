@@ -35,13 +35,10 @@ export class AllExceptionFilter implements ExceptionFilter {
         }
 
         res.status(status).json({
-            ok: false,
-            error: {
-                status,
-                code,
-                message,
-                ...(details !== undefined && { details }),
-            },
+            status,
+            code,
+            message,
+            ...(details !== undefined && { details }),
         });
     }
 
@@ -114,4 +111,3 @@ export class AllExceptionFilter implements ExceptionFilter {
         );
     }
 }
-

@@ -102,12 +102,9 @@ describe("PublicAuthController", () => {
       .expect(401);
 
     expect(res.body).toEqual({
-      ok: false,
-      error: {
-        status: 401,
-        code: "INVALID_CREDENTIALS",
-        message: "Invalid email or password",
-      },
+      status: 401,
+      code: "INVALID_CREDENTIALS",
+      message: "Invalid email or password",
     });
   });
 });

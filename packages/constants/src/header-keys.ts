@@ -1,0 +1,1 @@
+export const HEADER_KEY__API_KEY = "x-api-key";
