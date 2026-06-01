@@ -1,8 +1,11 @@
 import { Body, Controller, Post } from "@nestjs/common";
-import { Public } from "@/authn/decorators/public.decorator";
+import { CHANNELS } from "@repo/constants/channels";
 import { AdminLoginInput, LoginSuccess } from "@repo/types";
+import { Public } from "@/request/decorators/public.decorator";
+import { UseChannel } from "@/request/decorators/channel.decorator";
 import { AdminAuthService } from "./admin-auth.service";
 
+@UseChannel(CHANNELS.ADMIN)
 @Controller('admin/auth')
 export class AdminAuthController {
     constructor(private readonly authService: AdminAuthService) { }

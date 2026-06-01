@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AdminModule } from './channels/admin/admin.module';
-import { AuthnModule } from './authn/authn.module';
+import { RequestModule } from './request/request.module';
 import { PublicModule } from './channels/public/public.module';
 import { DatabaseModule } from '@repo/modules';
 
@@ -11,7 +11,7 @@ import { DatabaseModule } from '@repo/modules';
       isGlobal: true,
       envFilePath: ['.env.local', '.env'],
     }),
-    AuthnModule,
+    RequestModule,
     DatabaseModule,
     AdminModule,
     PublicModule,

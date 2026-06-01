@@ -1,3 +1,3 @@
 export interface AccessScope {
-    organizationId: string
+    organizationId: string;
 }

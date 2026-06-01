@@ -18,8 +18,14 @@ export interface ApiKeyPrincipal {
     type: "api-key";
     id: string;
     scopes: string[];
+    organizationId: string;
+}
+
+export interface AnonymousPrincipal {
+    type: "anonymous";
 }
 
 export type PrincipalContext =
     | UserSessionPrincipal
-    | ApiKeyPrincipal;
+    | ApiKeyPrincipal
+    | AnonymousPrincipal;

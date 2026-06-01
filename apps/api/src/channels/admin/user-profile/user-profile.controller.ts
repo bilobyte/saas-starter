@@ -1,10 +1,13 @@
-import { Controller, Get, Body, Put, Param, Patch } from '@nestjs/common';
-import { ReqUser } from '@/authn/decorators/user.decorator';
-import { RequestUser } from '@/authn/types/authn.types';
-import { AdminUserProfileResponse, AdminUserProfileUpdateInput } from '@repo/types';
+import { Controller, Get, Body, Param, Patch } from '@nestjs/common';
+import { CHANNELS } from '@repo/constants/channels';
+import { AdminUserProfileResponse, AdminUserProfileUpdateInput, UserSessionPrincipal } from '@repo/types';
+import { CurrentUser } from '@/request/decorators/current-user.decorator';
+import { ServiceCtx } from '@/request/decorators/service-ctx.decorator';
+import { UseChannel } from '@/request/decorators/channel.decorator';
 import { toAdminUserProfile } from './mappers';
-import { UserProfileService } from '@repo/modules';
+import { ServiceContext, UserProfileService } from '@repo/modules';
 
+@UseChannel(CHANNELS.ADMIN)
 @Controller('admin/profiles')
 export class AdminUserProfileController {
     constructor(
@@ -12,7 +15,10 @@ export class AdminUserProfileController {
     ) { }
 
     @Get('me')
-    async getMyProfile(@ReqUser() user: RequestUser): Promise<AdminUserProfileResponse> {
+    async getMyProfile(
+        @ServiceCtx() _ctx: ServiceContext,
+        @CurrentUser() user: UserSessionPrincipal,
+    ): Promise<AdminUserProfileResponse> {
         const profile = await this.userProfileService.getById(user.id);
         return {
             profile: toAdminUserProfile(profile),
@@ -20,7 +26,11 @@ export class AdminUserProfileController {
     }
 
     @Patch('me')
-    async updateMyProfile(@ReqUser() user: RequestUser, @Body() input: AdminUserProfileUpdateInput): Promise<AdminUserProfileResponse> {
+    async updateMyProfile(
+        @ServiceCtx() _ctx: ServiceContext,
+        @CurrentUser() user: UserSessionPrincipal,
+        @Body() input: AdminUserProfileUpdateInput,
+    ): Promise<AdminUserProfileResponse> {
         const profile = await this.userProfileService.update(user.id, input);
         return {
             profile: toAdminUserProfile(profile),

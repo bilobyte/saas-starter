@@ -38,7 +38,7 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
 
 ## Contract shape conventions
 
-- Keep field keys in `snake_case` to align with existing DB-backed payloads.
+- Always use `camelCase` for type attribute keys in DTOs and HTTP contracts.
 - Prefer composition/extension (`extends`, `Omit`) over duplicating large shapes.
 - Alias DTOs instead of redefining request bodies when the transport shape is identical.
 - Channel-specific `payloads.ts` files should stay thin; if they only alias a shared/common payload type, that is acceptable.

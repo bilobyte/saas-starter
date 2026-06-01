@@ -42,6 +42,7 @@
     },
     "dependencies": {
         "@repo/database": "workspace:*",
+        "@repo/types": "workspace:*",
         "@repo/utils": "workspace:*",
         "dotenv": "^17.2.4"
     },
@@ -49,7 +50,6 @@
         "@nestjs/common": "^11.0.1",
         "@nestjs/config": "^4.0.2",
         "@nestjs/core": "^11.0.1",
-        "@repo/types": "workspace:*",
         "@supabase/supabase-js": "^2.89.0",
         "@types/express": "^5.0.6",
         "@types/jest": "^29.5.14",

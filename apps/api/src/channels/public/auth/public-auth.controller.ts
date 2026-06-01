@@ -1,5 +1,7 @@
 import { Body, Controller, Post } from "@nestjs/common";
-import { Public } from "@/authn/decorators/public.decorator";
+import { CHANNELS } from "@repo/constants/channels";
+import { Public } from "@/request/decorators/public.decorator";
+import { UseChannel } from "@/request/decorators/channel.decorator";
 import {
     PublicAuthResponse,
     PublicLoginInput,
@@ -8,6 +10,7 @@ import {
 import { PublicAuthService } from "./public-auth.service";
 
 @Public()
+@UseChannel(CHANNELS.PUBLIC)
 @Controller("auth")
 export class PublicAuthController {
     constructor(private readonly authService: PublicAuthService) { }

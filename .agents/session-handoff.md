@@ -1,13 +1,18 @@
-- Objective: align removed `ok` API response contract and update constants package wiring after constants cleanup
+- Objective: migrate the starter API backend to the request-context auth architecture from restaurant-system-2, generalized for SaaS starter channels
 - Active skills:
   - architecture
   - types-package
+  - api-backend
 - Decisions made:
   - `ApiResponse` client wrappers now use `{ data } | { error }` with no `ok`
   - API exception responses now return raw `ApiError` shape
   - `packages/constants` is renamed to `@repo/constants` and exports remaining constants
   - `user-roles` remains as an open starter extension point with `Record<string, string>`
   - starter channels are generic: `public`, `admin`, `api`, `webhook`
+  - old `authn` global guard was replaced by `RequestModule` with middleware + global `RequestGuard`
+  - auth is resolved by route channel/provider metadata, not hardcoded bearer-token-only guard logic
+  - `ServiceContext` is exported from `@repo/modules` for future domain service methods
+  - API-key and webhook auth are scaffolded but intentionally reject until real verification/storage exists
   - context types no longer import removed constants; they use local literal/string types
 - Files changed:
   - `.agents/session-handoff.md`
@@ -17,11 +22,17 @@
   - `apps/api/src/channels/public/auth/public-auth.controller.spec.ts`
   - `packages/constants/**`
   - `packages/types/src/context/**`
+  - `apps/api/src/request/**`
+  - `apps/api/src/main.module.ts`
+  - `apps/api/src/channels/**`
+  - `packages/modules/src/types/**`
+  - package manifests / lockfile for runtime dependency wiring
   - `packages/types/src/dtos/common.ts`
   - `packages/types/src/index.ts`
 - Remaining tasks:
-  - review whether `packages/constants` should remain as a separate package or be folded into `@repo/types`
+  - implement real API-key storage/verification before using `CHANNELS.API`
+  - implement webhook signature verification before using `CHANNELS.WEBHOOK`
 - Open questions/risks:
   - `CLAUDE.md`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, and the original `ApiResponse` edit were pre-existing/user changes
   - `UserRole` and `AppName` are intentionally broad `string` types for starter flexibility
-- Exact next step: run focused tests if desired; `pnpm typecheck` already passes
+- Exact next step: review the request architecture surface and decide whether to retrofit existing module service methods to require `ServiceContext`

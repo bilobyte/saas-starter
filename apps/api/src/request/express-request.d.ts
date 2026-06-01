@@ -1,10 +1,11 @@
-import type { RequestUser } from "./authn.types";
+import type { RequestContext } from "@repo/types";
 
 declare global {
     namespace Express {
         interface Request {
-            user?: RequestUser;
+            context: RequestContext;
         }
     }
 }
+
 export { };
