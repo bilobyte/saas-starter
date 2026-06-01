@@ -12,14 +12,31 @@ description: Use when implementing or refactoring reusable backend domain logic 
 
 ## Domain structure pattern
 
-Each domain should follow this general pattern:
+Real domain modules should follow the restaurant-system category module shape. Prefer feature folders with explicit subfolders for persistence, service orchestration, and module-local types.
 
 ```txt
-packages/modules/src/<domain>/
+packages/modules/src/<optional-area>/<domain>/
+  repositories/
+    <domain>.repo.ts
+    <domain>.read-repo.ts       # optional, for complex read models/list queries
+    index.ts
+  services/
+    <domain>.service.ts
+    <domain>.mappers.ts
+    index.ts
+  types/
+    <domain>.query.ts           # module-local list/get query types
+    <domain>.types.ts           # module-local read models/helpers
+    index.ts
+```
+
+For simple top-level domains, `packages/modules/src/<domain>/...` is acceptable, but keep the same internal `repositories/`, `services/`, and `types/` folders once the domain has real behavior.
+
+Optional Nest module/export files may be added when the domain needs Nest provider wiring:
+
+```txt
+packages/modules/src/<optional-area>/<domain>/
   <domain>.module.ts
-  <domain>.service.ts
-  <domain>.repo.ts (or repositories/)
-  mappers.ts
   index.ts
 ```
 
@@ -29,24 +46,38 @@ Current starter domains are intentionally small:
 
 ## Repository conventions
 
-- Repos use `DatabaseService` from `packages/modules/src/database`.
+- Repos receive a `TxClient` and are instantiated by `DatabaseService.useScope` / `useUnscoped`.
+- Do not inject `DatabaseService` directly into new repositories.
 - Prefer Drizzle table/types from `@repo/database` (`*Table`, `*Row`, `*Insert`, `*Update`).
 - Keep repositories focused on persistence and query composition.
+- Use `<domain>.repo.ts` for mutation/simple orchestration and `<domain>.read-repo.ts` for complex read/list/count query models when splitting improves clarity.
+- Repositories must not import HTTP contract types from `@repo/types`.
+- Repositories must not use channel request/response/query aliases such as `Admin*`, `Public*`, `Client*`, or any type from `packages/types/src/http`.
+- Repository list/get filters should use module-local query types under `packages/modules/src/<area>/<domain>/types/`, for example `<entity>.query.ts`.
+- Repository mutation inputs should use database insert/update types or module-local persistence command types, not HTTP payload aliases.
 - Throw `RepositoryError` for expected mutation failures (missing returned row on create/update).
 
 ## Service conventions
 
 - Services own business rules, orchestration, and validation.
+- Services that read/write tenant-scoped data should accept a `ctx: ServiceContext` parameter from `packages/modules/src/types/service-context.ts`.
+- `ctx` is not mandatory for every service method; omit it for pure functions, global/unscoped operations, or methods that genuinely do not need request/scope/transaction context.
+- Use `DatabaseService.useScope(ctx, { SomeRepository }, async ({ scopedCtx, repos }) => ...)` for tenant-scoped database work. This applies the access scope and provides transaction-bound repositories.
+- Use `DatabaseService.useUnscoped({ SomeRepository }, async ({ repos, tx }) => ...)` only for explicitly global operations that must not require tenant scope.
+- Pass `scopedCtx` into nested service/domain calls when they must participate in the same scoped transaction.
 - Services return `@repo/types` DTO shapes, usually via explicit mappers.
-- Keep mapping logic in `mappers.ts` (or dedicated mapper files), not inline in controllers.
+- Keep mapping logic in `services/<domain>.mappers.ts` (or dedicated mapper files), not inline in controllers.
 - Do **not** use channel-scoped prefixed HTTP types (`Admin*`, `Public*`, etc.) inside `packages/modules`.
-- In `packages/modules`, use shared/common contracts (non-prefixed DTO/query types) from `@repo/types`.
-- Prefixed request/response contracts are for app/channel layers (`apps/api`, `apps/dashboard`) only.
+- In `packages/modules`, use DTOs from `@repo/types` only at the service boundary when they represent domain data or app-neutral mutation commands.
+- Do not use HTTP query/payload/response aliases from `@repo/types` inside repositories or domain internals.
+- Prefixed request/response contracts are for app/channel layers (`apps/api`, `apps/admin`) only.
+- API channel layers map HTTP queries/payloads into service DTOs or module-local query types before calling `packages/modules`.
 
 ## Module wiring conventions
 
 - `*.module.ts` should provide repos/services and export the service API needed by consumers.
-- Domain package `index.ts` should export module/service/repo/mappers intentionally.
+- `repositories/index.ts`, `services/index.ts`, and `types/index.ts` should be local barrels for that subfolder.
+- Domain package `index.ts` should export module/service/repo/types intentionally.
 - Root `packages/modules/src/index.ts` should only export stable public entry points.
 
 ## Workflow conventions

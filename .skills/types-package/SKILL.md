@@ -9,12 +9,21 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
 
 - Package: `packages/types`
 - Purpose: single source of truth for cross-layer DTOs and HTTP contract shapes.
-- Consumers: `apps/dashboard`, `apps/api`, `packages/modules`, `packages/utils`.
+- Consumers: `apps/admin`, `apps/api`, `packages/modules`, `packages/utils`.
+- `packages/modules` may consume DTOs for service inputs/outputs, but must not consume HTTP request/response/query aliases in repositories or domain internals.
 
 ## Folder conventions
 
 - DTOs live in `packages/types/src/dtos/<domain>/`.
+- Keep DTO files contextual. Do not place all domain DTOs directly in `index.ts`.
+- Use `index.ts` only as a barrel that re-exports contextual DTO files.
+- Name contextual DTO files after the entity or concept they contain:
+  - `<Entity>.ts` for `<Entity>Dto`, `Create<Entity>Dto`, `Update<Entity>Dto`.
+  - Examples:
+    - `booking-traveler.ts` for `BookingTravelerDto` and related payload DTOs.
+    - `travel-package.ts` for travel package DTOs.
 - HTTP contracts live in `packages/types/src/http/<domain>/`.
+- HTTP contracts are for adapter layers (`apps/api`, `apps/admin`) and API clients, not persistence repositories.
 - Shared domain-level HTTP aliases should live in `packages/types/src/http/<domain>/common/`.
 - Use `common/payloads.ts` for shared mutation payload aliases.
 - Add `common/queries.ts` only when a domain has shared query types across channels.
