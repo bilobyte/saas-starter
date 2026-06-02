@@ -8,5 +8,6 @@ export interface ServiceContext {
 }
 
 export type ScopedServiceContext = ServiceContext & {
+    scope: AccessScope;
     tx: TxClient;
 };
