@@ -45,7 +45,7 @@ export class AuthUserService {
 
             user_id = authData.user?.id!;
 
-            await this.userProfileService.create({
+            await this.userProfileService.createUnscoped({
                 user_id,
                 email: input.email,
                 first_name: input.first_name,
@@ -59,7 +59,7 @@ export class AuthUserService {
         } catch (error) {
             // rollback
             user_id && await this.delete(user_id);
-            user_id && await this.userProfileService.delete(user_id);
+            user_id && await this.userProfileService.deleteUnscoped(user_id);
             throw new InternalServerErrorException('Failed to create user', error as Error);
         }
     }

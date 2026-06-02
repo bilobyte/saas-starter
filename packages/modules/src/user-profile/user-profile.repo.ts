@@ -1,17 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { DatabaseService } from '@/database';
 import { UserProfileRow, UserProfileUpdate, userProfileTable, eq } from '@repo/database';
 import { RepositoryError } from '@/common/repository-error';
-import { CreateUserProfileDto } from '@repo/types';
+import { Repository } from '@/types';
+import { UserProfileInsert } from '@repo/database';
 
 @Injectable()
-export class UserProfileRepo {
-    constructor(private readonly database: DatabaseService) { }
-
-    private get db() { return this.database.getDb() }
-
-    async create(input: CreateUserProfileDto): Promise<UserProfileRow> {
-        const [profile] = await this.db.insert(userProfileTable)
+export class UserProfileRepository extends Repository {
+    async create(input: UserProfileInsert): Promise<UserProfileRow> {
+        const [profile] = await this.tx.insert(userProfileTable)
             .values({
                 user_id: input.user_id,
                 email: input.email,
@@ -26,14 +22,14 @@ export class UserProfileRepo {
     }
 
     async findById(userId: string): Promise<UserProfileRow | null> {
-        const profile = await this.db.query.userProfileTable.findFirst({
+        const profile = await this.tx.query.userProfileTable.findFirst({
             where: eq(userProfileTable.user_id, userId)
         });
         return profile || null;
     }
 
     async update(userId: string, input: UserProfileUpdate): Promise<UserProfileRow> {
-        const [profile] = await this.db.update(userProfileTable)
+        const [profile] = await this.tx.update(userProfileTable)
             .set(input)
             .where(eq(userProfileTable.user_id, userId))
             .returning();
@@ -46,10 +42,12 @@ export class UserProfileRepo {
 
     /** todo: implement. Wont ever do this except with filtering */
     async list(): Promise<UserProfileRow[]> {
-        return this.db.query.userProfileTable.findMany();
+        return this.tx.query.userProfileTable.findMany();
     }
 
     async delete(userId: string): Promise<void> {
-        await this.db.delete(userProfileTable).where(eq(userProfileTable.user_id, userId));
+        await this.tx.delete(userProfileTable).where(eq(userProfileTable.user_id, userId));
     }
 }
+
+export { UserProfileRepository as UserProfileRepo };

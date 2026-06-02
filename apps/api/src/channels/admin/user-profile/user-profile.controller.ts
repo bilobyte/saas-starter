@@ -16,10 +16,10 @@ export class AdminUserProfileController {
 
     @Get('me')
     async getMyProfile(
-        @ServiceCtx() _ctx: ServiceContext,
+        @ServiceCtx() ctx: ServiceContext,
         @CurrentUser() user: UserSessionPrincipal,
     ): Promise<AdminUserProfileResponse> {
-        const profile = await this.userProfileService.getById(user.id);
+        const profile = await this.userProfileService.getById(ctx, user.id);
         return {
             profile: toAdminUserProfile(profile),
         };
@@ -27,27 +27,34 @@ export class AdminUserProfileController {
 
     @Patch('me')
     async updateMyProfile(
-        @ServiceCtx() _ctx: ServiceContext,
+        @ServiceCtx() ctx: ServiceContext,
         @CurrentUser() user: UserSessionPrincipal,
         @Body() input: AdminUserProfileUpdateInput,
     ): Promise<AdminUserProfileResponse> {
-        const profile = await this.userProfileService.update(user.id, input);
+        const profile = await this.userProfileService.update(ctx, user.id, input);
         return {
             profile: toAdminUserProfile(profile),
         };
     }
 
     @Get(':id')
-    async getProfile(@Param('id') id: string): Promise<AdminUserProfileResponse> {
-        const profile = await this.userProfileService.getById(id);
+    async getProfile(
+        @ServiceCtx() ctx: ServiceContext,
+        @Param('id') id: string,
+    ): Promise<AdminUserProfileResponse> {
+        const profile = await this.userProfileService.getById(ctx, id);
         return {
             profile: toAdminUserProfile(profile),
         };
     }
 
     @Patch(':id')
-    async updateProfile(@Param('id') id: string, @Body() input: AdminUserProfileUpdateInput): Promise<AdminUserProfileResponse> {
-        const profile = await this.userProfileService.update(id, input);
+    async updateProfile(
+        @ServiceCtx() ctx: ServiceContext,
+        @Param('id') id: string,
+        @Body() input: AdminUserProfileUpdateInput,
+    ): Promise<AdminUserProfileResponse> {
+        const profile = await this.userProfileService.update(ctx, id, input);
         return {
             profile: toAdminUserProfile(profile),
         };

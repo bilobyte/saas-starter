@@ -1,38 +1,31 @@
-- Objective: migrate the starter API backend to the request-context auth architecture from restaurant-system-2, generalized for SaaS starter channels
+- Objective: fix `packages/modules/src/user-profile` service/repository patterns to match the skills and the `restaurant-system-2` reference.
 - Active skills:
   - architecture
-  - types-package
-  - api-backend
+  - modules-package
 - Decisions made:
-  - `ApiResponse` client wrappers now use `{ data } | { error }` with no `ok`
-  - API exception responses now return raw `ApiError` shape
-  - `packages/constants` is renamed to `@repo/constants` and exports remaining constants
-  - `user-roles` remains as an open starter extension point with `Record<string, string>`
-  - starter channels are generic: `public`, `admin`, `api`, `webhook`
-  - old `authn` global guard was replaced by `RequestModule` with middleware + global `RequestGuard`
-  - auth is resolved by route channel/provider metadata, not hardcoded bearer-token-only guard logic
-  - `ServiceContext` is exported from `@repo/modules` for future domain service methods
-  - API-key and webhook auth are scaffolded but intentionally reject until real verification/storage exists
-  - context types no longer import removed constants; they use local literal/string types
+  - `UserProfileRepository` is now transaction-bound and extends a shared `Repository` base.
+  - `UserProfileService` owns `DatabaseService.useScope` / `useUnscoped` orchestration instead of injecting a repo directly.
+  - Scoped admin API profile calls pass `ServiceContext` into module service methods.
+  - Public signup/user provisioning keeps explicit unscoped profile methods because the starter has no tenant/org creation flow yet.
+  - Scope application sets `app.organization_id`; it does not set `app_runtime` because this starter has no role/RLS setup for that.
 - Files changed:
+  - `packages/modules/src/types/repository.ts`
+  - `packages/modules/src/types/index.ts`
+  - `packages/modules/src/database/database.service.ts`
+  - `packages/modules/src/user-profile/user-profile.repo.ts`
+  - `packages/modules/src/user-profile/user-profile.service.ts`
+  - `packages/modules/src/user-profile/user-profile.module.ts`
+  - `packages/modules/src/auth/auth-user.service.ts`
+  - `apps/api/src/channels/admin/user-profile/user-profile.controller.ts`
   - `.agents/session-handoff.md`
-  - `apps/admin/src/lib/api-client.ts`
-  - `apps/admin/src/app/(admin)/(workspace)/(settings)/settings/profile/page.tsx`
-  - `apps/api/src/common/filters/all-exception.filter.ts`
-  - `apps/api/src/channels/public/auth/public-auth.controller.spec.ts`
-  - `packages/constants/**`
-  - `packages/types/src/context/**`
-  - `apps/api/src/request/**`
-  - `apps/api/src/main.module.ts`
-  - `apps/api/src/channels/**`
-  - `packages/modules/src/types/**`
-  - package manifests / lockfile for runtime dependency wiring
-  - `packages/types/src/dtos/common.ts`
-  - `packages/types/src/index.ts`
+- Verification:
+  - `pnpm typecheck` passed.
+  - `pnpm build` passed.
+  - `pnpm --filter @repo/api test -- src/channels/public/auth/public-auth.service.spec.ts --runInBand` passed.
 - Remaining tasks:
-  - implement real API-key storage/verification before using `CHANNELS.API`
-  - implement webhook signature verification before using `CHANNELS.WEBHOOK`
+  - None for this refactor.
 - Open questions/risks:
-  - `CLAUDE.md`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, and the original `ApiResponse` edit were pre-existing/user changes
-  - `UserRole` and `AppName` are intentionally broad `string` types for starter flexibility
-- Exact next step: review the request architecture surface and decide whether to retrofit existing module service methods to require `ServiceContext`
+  - Existing dirty files from the prior build fix remain: `packages/database/package.json`, `pnpm-lock.yaml`.
+  - Admin scoped profile calls now require `organization_id` in user app metadata; missing metadata fails fast instead of running unscoped.
+- Exact next step:
+  - Commit only after explicit user instruction.
