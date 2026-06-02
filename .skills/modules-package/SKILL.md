@@ -49,6 +49,7 @@ Current starter domains are intentionally small:
 - Repos receive a `TxClient` and are instantiated by `DatabaseService.useScope` / `useUnscoped`.
 - Do not inject `DatabaseService` directly into new repositories.
 - Prefer Drizzle table/types from `@repo/database` (`*Table`, `*Row`, `*Insert`, `*Update`).
+- Repositories are module-internal persistence tools. Do not use another module's repository from a service.
 - Keep repositories focused on persistence and query composition.
 - Use `<domain>.repo.ts` for mutation/simple orchestration and `<domain>.read-repo.ts` for complex read/list/count query models when splitting improves clarity.
 - Repositories must not import HTTP contract types from `@repo/types`.
@@ -60,6 +61,10 @@ Current starter domains are intentionally small:
 ## Service conventions
 
 - Services own business rules, orchestration, and validation.
+- Services may use their own module's repositories directly.
+- If a service needs another domain, inject and call that domain's service instead of importing its repository. This preserves domain workflows, validation, side effects, and invariants.
+- Cross-service calls that must share transaction/scope should pass `scopedCtx` from `DatabaseService.useScope`.
+- If multi-domain orchestration becomes large or cyclic, create an application/workflow service rather than reaching across repository boundaries.
 - Services that read/write tenant-scoped data should accept a `ctx: ServiceContext` parameter from `packages/modules/src/types/service-context.ts`.
 - `ctx` is not mandatory for every service method; omit it for pure functions, global/unscoped operations, or methods that genuinely do not need request/scope/transaction context.
 - Use `DatabaseService.useScope(ctx, { SomeRepository }, async ({ scopedCtx, repos }) => ...)` for tenant-scoped database work. This applies the access scope and provides transaction-bound repositories.
