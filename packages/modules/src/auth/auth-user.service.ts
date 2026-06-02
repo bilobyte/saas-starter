@@ -1,8 +1,8 @@
 import { SupabaseService } from "@/database";
 import { UserProfileService } from "@/user-profile";
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
-import { AdminRoles, CreateUserDto } from "@repo/types";
-import { AuthUser, SupabaseClient } from "@supabase/supabase-js";
+import { CreateUserDto } from "@repo/types";
+import { AuthUser } from "@supabase/supabase-js";
 
 @Injectable()
 export class AuthUserService {
@@ -62,20 +62,6 @@ export class AuthUserService {
             user_id && await this.userProfileService.deleteUnscoped(user_id);
             throw new InternalServerErrorException('Failed to create user', error as Error);
         }
-    }
-
-    async createAdmin(input: { email: string; password: string; displayName?: string; }): Promise<AuthUser> {
-        const user = await this.create(
-            {
-                email: input.email,
-                password: input.password,
-                role: AdminRoles.ADMIN,
-                display_name: input.displayName,
-                first_name: "Admin",
-            }
-        )
-
-        return user;
     }
 
     async delete(id: string) {
