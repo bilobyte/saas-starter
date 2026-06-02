@@ -1,8 +1,7 @@
 import { SupabaseService } from "@/database";
 import { UserProfileService } from "@/user-profile";
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
-import { CreateUserDto } from "@repo/types";
-import { AuthUser } from "@supabase/supabase-js";
+import { AuthUser, CreateAuthUserDto } from "@repo/types";
 
 @Injectable()
 export class AuthUserService {
@@ -20,7 +19,7 @@ export class AuthUserService {
         return await this.authClient.signInWithPassword(input);
     }
 
-    async create(input: CreateUserDto): Promise<AuthUser> {
+    async create(input: CreateAuthUserDto): Promise<AuthUser> {
         let user_id: string | null = null;
         try {
             const { data: authData, error: authError } = await this.authClient.admin.createUser({
@@ -31,8 +30,9 @@ export class AuthUserService {
                     display_name: input.display_name,
                 },
                 app_metadata: {
-                    role: input.role,
-                },
+                    roles: [input.role],
+                    organization_id: input.organization_id
+                } satisfies AuthUser["app_metadata"],
             });
 
             if (authError) {
@@ -55,7 +55,7 @@ export class AuthUserService {
                 avatar_url: input.avatar_url,
             });
 
-            return authData.user;
+            return authData.user as AuthUser;
         } catch (error) {
             // rollback
             user_id && await this.delete(user_id);

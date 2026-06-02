@@ -1,5 +1,3 @@
-import { UserRole } from "@/context";
-
 export interface UserProfileDto {
     user_id: string;
 
@@ -33,19 +31,3 @@ export interface UpdateUserProfileDto {
     last_name?: string | null;
 }
 
-export interface CreateUserDto {
-    email: string;
-    password: string;
-    /**
-     * Platform-level role identifier.
-     * Common starter roles:
-     * - admin
-     * - member
-     */
-    role: UserRole;
-    first_name: string;
-    last_name?: string | null;
-    phone?: string | null;
-    avatar_url?: string | null;
-    display_name?: string | null;
-}

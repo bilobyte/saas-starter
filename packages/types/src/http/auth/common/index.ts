@@ -1,8 +1,7 @@
 export * from "./payloads";
 
-import { AuthUser, Session } from "@supabase/supabase-js";
-
-export { AuthUser };
+import { AuthUser } from "@/dtos";
+import { Session } from "@supabase/supabase-js";
 
 export type LoginSuccess = {
     user: AuthUser;
