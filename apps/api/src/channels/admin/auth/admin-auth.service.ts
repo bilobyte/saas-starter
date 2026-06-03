@@ -28,6 +28,6 @@ export class AdminAuthService {
             });
         }
 
-        return session
+        return session as LoginSuccess
     }
 }

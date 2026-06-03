@@ -1,9 +1,18 @@
-import { AdminRoles, AuthUser } from "@repo/types";
+import { AuthUser } from "@supabase/supabase-js";
 
-export function getRole(user: AuthUser) {
-    return user.app_metadata.role;
+const ADMIN_ROLE = "admin";
+
+export function getRoles(user: AuthUser): string[] {
+    const metadata = user.app_metadata;
+    const roles = metadata.roles;
+
+    if (Array.isArray(roles)) {
+        return roles.filter((role): role is string => typeof role === "string");
+    }
+
+    return typeof metadata.role === "string" ? [metadata.role] : [];
 }
 
 export function isAdmin(user: AuthUser) {
-    return getRole(user) === AdminRoles.ADMIN;
+    return getRoles(user).includes(ADMIN_ROLE);
 }

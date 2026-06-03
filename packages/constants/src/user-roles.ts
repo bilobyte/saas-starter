@@ -1,1 +1,4 @@
-export const USER_ROLES = {} as Record<string, string>;
+export const USER_ROLES = {
+    ADMIN: "admin",
+    MEMBER: "member",
+} as const;
