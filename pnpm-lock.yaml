@@ -317,6 +317,12 @@ importers:
         specifier: ^3.4.5
         version: 3.4.8
     devDependencies:
+      '@nestjs/common':
+        specifier: ^11.0.1
+        version: 11.1.13(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: ^11.0.1
+        version: 11.1.13(@nestjs/common@11.1.13(class-transformer@0.5.1)(class-validator@0.14.3)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@types/pg':
         specifier: ^8.16.0
         version: 8.16.0
@@ -332,13 +338,15 @@ importers:
       pg:
         specifier: ^8.18.0
         version: 8.18.0
+      reflect-metadata:
+        specifier: ^0.2.0
+        version: 0.2.2
+      rxjs:
+        specifier: ^7.8.0
+        version: 7.8.2
       supabase:
         specifier: ^2.104.0
         version: 2.104.0
-      tsx:
-        specifier: ^4.21.0
-        version: 4.21.0
-
   packages/modules:
     dependencies:
       '@nestjs/event-emitter':
@@ -393,6 +401,9 @@ importers:
       ts-jest:
         specifier: ^29.4.6
         version: 29.4.6(@babel/core@7.29.0)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.0))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.19.9))(typescript@5.9.3)
+      tsx:
+        specifier: ^4.21.0
+        version: 4.21.0
 
   packages/tsconfig: {}
 

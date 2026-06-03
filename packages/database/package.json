@@ -26,14 +26,13 @@
     "dev": "tsup --watch",
     "build": "pnpm clean && tsup",
     "clean": "rimraf dist",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.scripts.json",
     "init-migration": "rm -rf migrations && pnpm generate",
     "generate": "drizzle-kit generate",
     "migrate": "drizzle-kit migrate",
     "push": "drizzle-kit push",
     "studio": "drizzle-kit studio",
-    "seed": "tsx scripts/seeds/seed.ts",
-    "seed:admin": "tsx scripts/seeds/seed-admin.ts",
+    "seed": "tsx --tsconfig tsconfig.json scripts/seeds/seed.ts",
     "start": "pnpm exec supabase start",
     "stop": "supabase stop",
     "reset": "supabase db reset"
@@ -43,11 +42,15 @@
     "postgres": "^3.4.5"
   },
   "devDependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
     "@types/pg": "^8.16.0",
     "dotenv": "^17.2.3",
     "drizzle-kit": "0.31.9",
     "drizzle-seed": "^0.3.1",
     "pg": "^8.18.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
     "supabase": "^2.104.0",
     "tsx": "^4.21.0"
   }

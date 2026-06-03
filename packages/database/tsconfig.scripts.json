@@ -1,0 +1,24 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "@/*": [
+                "src/*"
+            ],
+            "@repo/database": [
+                "src/index.ts"
+            ],
+            "@repo/database/*": [
+                "src/*"
+            ]
+        }
+    },
+    "include": [
+        "scripts/**/*.ts",
+        "../modules/src/**/*.ts"
+    ],
+    "exclude": [
+        "dist",
+        "node_modules"
+    ]
+}
