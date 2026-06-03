@@ -1,4 +1,4 @@
-import { TxClient } from "@/database";
+import { TxClient } from "../database";
 import { AccessScope, RequestContext } from "@repo/types";
 
 export interface ServiceContext {

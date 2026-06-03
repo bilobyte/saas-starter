@@ -6,12 +6,15 @@ import {
     UnauthorizedException,
 } from "@nestjs/common";
 import { AuthUserService } from "@repo/modules";
+import type { ServiceContext } from "@repo/modules";
 import {
     LoginErrorCode,
     PublicAuthResponse,
     PublicLoginInput,
     PublicSignupInput,
 } from "@repo/types";
+
+const STARTER_ORGANIZATION_ID = process.env.STARTER_ORGANIZATION_ID ?? "00000000-0000-0000-0000-000000000001";
 
 @Injectable()
 export class PublicAuthService {
@@ -20,12 +23,18 @@ export class PublicAuthService {
     async signup(input: PublicSignupInput): Promise<PublicAuthResponse> {
         this.validateSignupInput(input);
         const { first_name, last_name } = splitName(input.name);
+        const ctx: ServiceContext = {
+            scope: {
+                organizationId: STARTER_ORGANIZATION_ID,
+            },
+        };
 
         try {
-            await this.authUserService.create({
+            await this.authUserService.create(ctx, {
                 email: input.email,
                 password: input.password,
                 role: "member",
+                organization_id: STARTER_ORGANIZATION_ID,
                 first_name,
                 last_name,
                 phone: input.phone,
@@ -73,7 +82,7 @@ export class PublicAuthService {
             });
         }
 
-        return session;
+        return session as PublicAuthResponse;
     }
 
     private validateSignupInput(input: PublicSignupInput) {

@@ -42,9 +42,15 @@ describe("PublicAuthService", () => {
     });
 
     expect(authUserService.create).toHaveBeenCalledWith(
+      {
+        scope: {
+          organizationId: "00000000-0000-0000-0000-000000000001",
+        },
+      },
       expect.objectContaining({
         email: "test@example.com",
         role: "member",
+        organization_id: "00000000-0000-0000-0000-000000000001",
         first_name: "Max",
         last_name: "Mustermann",
         phone: "+491701234567",

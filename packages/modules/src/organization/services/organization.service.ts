@@ -1,4 +1,4 @@
-import { DatabaseService } from "@/database";
+import { DatabaseService } from "../../database";
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { CreateOrganizationDto, OrganizationDto, UpdateOrganizationDto } from "@repo/types";
 import { OrganizationRepository } from "../repositories";

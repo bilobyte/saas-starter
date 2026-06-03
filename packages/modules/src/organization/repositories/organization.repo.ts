@@ -1,5 +1,5 @@
-import { RepositoryError } from "@/common";
-import { Repository } from "@/types";
+import { RepositoryError } from "../../common";
+import { Repository } from "../../types";
 import { eq, OrganizationInsert, OrganizationRow, OrganizationUpdate, organizationsTable } from "@repo/database";
 
 export class OrganizationRepository extends Repository {

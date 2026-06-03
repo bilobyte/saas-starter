@@ -1,7 +1,7 @@
 import { Injectable, InternalServerErrorException, OnModuleDestroy } from "@nestjs/common";
 import { type Database, createDb, createPostgresClient, PostgresClient, sql } from "@repo/database";
 import { AccessScope } from "@repo/types";
-import type { RepositoriesFrom, RepositoryDefinitionMap, ScopedServiceContext, ServiceContext } from "@/types";
+import type { RepositoriesFrom, RepositoryDefinitionMap, ScopedServiceContext, ServiceContext } from "../types";
 import { TxClient } from "./types";
 
 @Injectable()

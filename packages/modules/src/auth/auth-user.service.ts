@@ -1,7 +1,8 @@
-import { SupabaseService } from "@/database";
-import { UserProfileService } from "@/user-profile";
+import { SupabaseService } from "../database";
+import { UserProfileService } from "../user-profile";
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { AuthUser, CreateAuthUserDto } from "@repo/types";
+import type { ServiceContext } from "../types";
 
 @Injectable()
 export class AuthUserService {
@@ -19,8 +20,9 @@ export class AuthUserService {
         return await this.authClient.signInWithPassword(input);
     }
 
-    async create(input: CreateAuthUserDto): Promise<AuthUser> {
+    async create(ctx: ServiceContext, input: CreateAuthUserDto): Promise<AuthUser> {
         let user_id: string | null = null;
+
         try {
             const { data: authData, error: authError } = await this.authClient.admin.createUser({
                 email: input.email,
@@ -45,7 +47,7 @@ export class AuthUserService {
 
             user_id = authData.user?.id!;
 
-            await this.userProfileService.createUnscoped({
+            await this.userProfileService.create(ctx, {
                 user_id,
                 email: input.email,
                 first_name: input.first_name,
@@ -59,7 +61,7 @@ export class AuthUserService {
         } catch (error) {
             // rollback
             user_id && await this.delete(user_id);
-            user_id && await this.userProfileService.deleteUnscoped(user_id);
+            user_id && await this.userProfileService.delete(ctx, user_id);
             throw new InternalServerErrorException('Failed to create user', error as Error);
         }
     }
@@ -72,4 +74,19 @@ export class AuthUserService {
     async findById(id: string) {
         return this.authClient.admin.getUserById(id);
     }
+
+    // bad: instead query the db directly and get the id and then return from supabase
+    async findByEmail(email: string): Promise<AuthUser | null> {
+        const { data, error } = await this.authClient.admin.listUsers();
+
+        if (error) {
+            throw new InternalServerErrorException(error.message);
+        }
+
+        const normalizedEmail = email.toLowerCase();
+        const user = data.users.find((candidate) => candidate.email?.toLowerCase() === normalizedEmail);
+
+        return user ? user as AuthUser : null;
+    }
+
 }

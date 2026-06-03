@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserProfileDto, UpdateUserProfileDto, UserProfileDto } from '@repo/types';
 import { toUserProfileDto } from './mappers';
-import { DatabaseService } from '@/database';
-import { ServiceContext } from '@/types';
+import { DatabaseService } from '../database';
+import { ServiceContext } from '../types';
 import { UserProfileRepository } from './user-profile.repo';
 
 @Injectable()
@@ -16,9 +16,9 @@ export class UserProfileService {
         });
     }
 
-    async createUnscoped(input: CreateUserProfileDto): Promise<UserProfileDto> {
-        return this.database.useUnscoped({ UserProfileRepository }, async ({ repos }) => {
-            const row = await repos.UserProfileRepository.create(input);
+    async upsert(ctx: ServiceContext, input: CreateUserProfileDto): Promise<UserProfileDto> {
+        return this.database.useScope(ctx, { UserProfileRepository }, async ({ repos }) => {
+            const row = await repos.UserProfileRepository.upsert(input);
             return toUserProfileDto(row);
         });
     }
@@ -53,12 +53,6 @@ export class UserProfileService {
 
     async delete(ctx: ServiceContext, userId: string): Promise<void> {
         return this.database.useScope(ctx, { UserProfileRepository }, async ({ repos }) => {
-            await repos.UserProfileRepository.delete(userId);
-        });
-    }
-
-    async deleteUnscoped(userId: string): Promise<void> {
-        return this.database.useUnscoped({ UserProfileRepository }, async ({ repos }) => {
             await repos.UserProfileRepository.delete(userId);
         });
     }

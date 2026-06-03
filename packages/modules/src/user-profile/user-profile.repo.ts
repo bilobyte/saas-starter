@@ -1,11 +1,35 @@
 import { Injectable } from '@nestjs/common';
 import { UserProfileRow, UserProfileUpdate, userProfileTable, eq } from '@repo/database';
-import { RepositoryError } from '@/common/repository-error';
-import { Repository } from '@/types';
+import { RepositoryError } from '../common/repository-error';
+import { Repository } from '../types';
 import { UserProfileInsert } from '@repo/database';
 
 @Injectable()
 export class UserProfileRepository extends Repository {
+    async upsert(input: UserProfileInsert): Promise<UserProfileRow> {
+        const [profile] = await this.tx
+            .insert(userProfileTable)
+            .values(input)
+            .onConflictDoUpdate({
+                target: userProfileTable.user_id,
+                set: {
+                    email: input.email,
+                    first_name: input.first_name,
+                    last_name: input.last_name,
+                    display_name: input.display_name,
+                    phone: input.phone,
+                    avatar_url: input.avatar_url,
+                },
+            })
+            .returning();
+
+        if (!profile) {
+            throw new RepositoryError({ message: "Failed to upsert user profile" });
+        }
+
+        return profile;
+    }
+
     async create(input: UserProfileInsert): Promise<UserProfileRow> {
         const [profile] = await this.tx.insert(userProfileTable)
             .values({

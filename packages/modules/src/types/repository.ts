@@ -1,4 +1,4 @@
-import { TxClient } from "@/database";
+import { TxClient } from "../database";
 
 export abstract class Repository {
     constructor(protected readonly tx: TxClient) { }
