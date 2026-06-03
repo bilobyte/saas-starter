@@ -1,31 +1,49 @@
-- Objective: fix `packages/modules/src/user-profile` service/repository patterns to match the skills and the `restaurant-system-2` reference.
+- Objective: refactor seeding so `packages/database/scripts/seeds/seed.ts` seeds an organization and user through module services.
 - Active skills:
-  - architecture
+  - database
+  - types-package
   - modules-package
 - Decisions made:
-  - `UserProfileRepository` is now transaction-bound and extends a shared `Repository` base.
-  - `UserProfileService` owns `DatabaseService.useScope` / `useUnscoped` orchestration instead of injecting a repo directly.
-  - Scoped admin API profile calls pass `ServiceContext` into module service methods.
-  - Public signup/user provisioning keeps explicit unscoped profile methods because the starter has no tenant/org creation flow yet.
-  - Scope application sets `app.organization_id`; it does not set `app_runtime` because this starter has no role/RLS setup for that.
+  - `packages/database/scripts/seeds/seed.ts` owns the seed runner and imports module services directly.
+  - No seed scripts live in `packages/modules`; the modules package remains domain-service code only.
+  - Added starter `organization` table/schema/types and generated initial migration.
+  - Added `OrganizationService`/repository in `@repo/modules`.
+  - Added `OrganizationDto`/create/update DTOs in `@repo/types`.
+  - Seed provisioning does not add `AuthUserService.upsert`; `seed.ts` checks `AuthUserService.findByEmail`, creates missing auth users, and upserts only the profile through `UserProfileService`.
+  - `UserProfileService` methods require `ServiceContext`; `AuthUserService.create` also requires caller-provided `ServiceContext` and passes it through.
+  - Organization service method names do not use `*Unscoped`; no `ctx` parameter indicates global/unscoped organization work.
+  - Auth role checks now read `app_metadata.roles` while tolerating legacy `app_metadata.role`.
+  - `USER_ROLES` includes `member` because public signup creates member users through `AuthUserService`.
 - Files changed:
-  - `packages/modules/src/types/repository.ts`
-  - `packages/modules/src/types/index.ts`
-  - `packages/modules/src/database/database.service.ts`
+  - `packages/database/scripts/seeds/seed.ts`
+  - `packages/database/scripts/seeds/seed-admin.ts`
+  - `packages/database/src/schema/public/organization.ts`
+  - `packages/database/src/schema/public/index.ts`
+  - `packages/database/src/schema/public/types.ts`
+  - `packages/database/migrations/**`
+  - `packages/modules/src/organization/**`
+  - `packages/modules/src/auth/auth-user.service.ts`
   - `packages/modules/src/user-profile/user-profile.repo.ts`
   - `packages/modules/src/user-profile/user-profile.service.ts`
-  - `packages/modules/src/user-profile/user-profile.module.ts`
-  - `packages/modules/src/auth/auth-user.service.ts`
-  - `apps/api/src/channels/admin/user-profile/user-profile.controller.ts`
-  - `.agents/session-handoff.md`
+  - `packages/modules/src/index.ts`
+  - `packages/modules/package.json`
+  - `packages/modules/tsconfig.json`
+  - `packages/types/src/dtos/organization/**`
+  - `packages/types/src/dtos/index.ts`
+  - auth role/signup call sites in `apps/api` and `apps/admin`
+  - `packages/constants/src/user-roles.ts`
+  - `pnpm-lock.yaml`
 - Verification:
+  - `printf '%s\n' '(async () => { await import("./scripts/seeds/seed.ts"); console.log("seed-import-ok"); })();' | pnpm --filter @repo/database exec tsx --tsconfig tsconfig.json -` passed without executing the seed.
+  - `pnpm --filter @repo/database typecheck` passed.
+  - `pnpm --filter @repo/modules typecheck` passed.
+  - `pnpm --filter @repo/api test -- src/channels/public/auth/public-auth.service.spec.ts --runInBand` passed.
   - `pnpm typecheck` passed.
   - `pnpm build` passed.
-  - `pnpm --filter @repo/api test -- src/channels/public/auth/public-auth.service.spec.ts --runInBand` passed.
 - Remaining tasks:
-  - None for this refactor.
+  - None.
 - Open questions/risks:
-  - Existing dirty files from the prior build fix remain: `packages/database/package.json`, `pnpm-lock.yaml`.
-  - Admin scoped profile calls now require `organization_id` in user app metadata; missing metadata fails fast instead of running unscoped.
+  - The generated migration is an initial baseline because this repo had no existing migrations folder.
+  - The seed command will mutate real Supabase auth/db state when env vars are present.
 - Exact next step:
   - Commit only after explicit user instruction.
