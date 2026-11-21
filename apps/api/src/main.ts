@@ -8,13 +8,14 @@ const PORT = process.env.PORT ?? 4000;
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
-    rawBody: true, // Enable raw body for webhook signature verification
+    rawBody: true, // Enable raw body for webhook signature verification    
   });
   app.getHttpAdapter().getInstance().set("query parser", "extended");
 
   app.useGlobalFilters(new AllExceptionFilter());
 
   // Enable global validation pipe
+  // todo: we are moving to zod. this may be removed soon
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
