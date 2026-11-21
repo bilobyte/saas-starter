@@ -1,10 +1,10 @@
-- Objective: upgrade all outdated @repo/web dependencies; completed.
-- Active skills: vercel-react-best-practices.
-- Decisions made: preserve pre-existing dependency edits and root package.json; use native TanStack Table v9 feature registration and useTable; keep react-day-picker compatibility package name.
-- Files changed: apps/web/package.json; pnpm-lock.yaml; apps/web/src/components/common/data-table.tsx; apps/web/src/components/ui/calendar.tsx; apps/web/src/components/ui/chart.tsx; this handoff.
-- Compatibility fixes: Table v9 features, RowData/column types, sorting; DayPicker v10 month_grid class key; Recharts v3 content props, formatter payload, function data keys.
-- Verification: pnpm outdated --filter @repo/web exited 0 with no output; pnpm --filter @repo/web typecheck passed; pnpm exec turbo typecheck --filter=@repo/web passed including shared builds; pnpm --filter @repo/web build passed; git diff --check passed.
-- Runtime verification: temporary SSR smoke script passed table client/manual sorting, controlled selection, server pagination, all-row rendering, calendar grid styling and selection.
+- Objective: upgrade packages/database and centralize direct Drizzle ownership in @repo/database; completed.
+- Active skills: architecture, database, modules-package, test-writing.
+- Decisions made: upgrade database dependencies to latest, including ORM 0.45.4, Kit 0.31.11, Postgres.js 4.1.1, Supabase CLI 3.2.0, and NestJS 12 seed tooling; retain existing @repo/database utility exports.
+- Files changed: packages/database/package.json and supabase/config.toml; apps/api/package.json and jest.config.cjs; packages/modules/package.json, tsup.config.ts and jest.config.cjs; pnpm-lock.yaml; this handoff.
+- Compatibility fixes: renamed Supabase local_smtp and email/SMS enabled config keys; added @swc/jest JavaScript transform for ESM-only Postgres.js and import.meta in API/modules tests.
+- Drizzle boundary: removed API direct dependency and module peer/dev dependencies plus stale bundler external; audit confirms only database declares ORM and all 14 direct import/export files are within database; pnpm why reports only ORM 0.45.4; emitted module declarations contain no direct Drizzle references.
+- Verification: pnpm outdated --filter @repo/database returned no entries; database build/typecheck passed; turbo typecheck for database/modules/API passed; turbo build for API and dependencies passed; both API suites passed (9 tests); ESM/CJS client and SQL compilation smoke passed; seed import passed without execution; Supabase CLI 3 config parsed without warnings; git diff --check passed.
 - Remaining tasks: none.
-- Open questions/risks: browser interactions and authenticated Supabase flows were not tested; shared lockfile re-resolved @swc/helpers transitively. Root manifest is unchanged from session start.
-- Exact next step: user review; commit only after explicit instruction.
+- Open questions/risks: local Supabase database container is not running; live queries, migrations and seed execution were not tested. Existing ts-jest hybrid-module warnings remain.
+- Exact next step: user review; changes are unstaged and uncommitted; commit only after explicit instruction.
