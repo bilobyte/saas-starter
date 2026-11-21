@@ -10,8 +10,8 @@
       ]
     },
     "outDir": "dist",
-    "baseUrl": ".",
     "rootDir": "src",
+    "types": ["node", "jest"],
   },
   "include": [
     "src/**/*"
