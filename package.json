@@ -2,8 +2,8 @@
   "name": "saas-starter",
   "version": "1.0.0",
   "scripts": {
-    "dev": "turbo dev --filter=@repo/admin --filter=@repo/api",
-    "dev:admin": "turbo dev --filter=@repo/admin",
+    "dev": "turbo dev --filter=@repo/web --filter=@repo/api",
+    "dev:admin": "turbo dev --filter=@repo/web",
     "dev:api": "turbo dev --filter=@repo/api",
     "dev:types": "turbo dev --filter=@repo/types",
     "build": "turbo build",
