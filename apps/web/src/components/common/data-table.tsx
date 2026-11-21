@@ -3,16 +3,22 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import {
     type Column,
+    columnVisibilityFeature,
+    createSortedRowModel,
     flexRender,
-    getCoreRowModel,
-    getSortedRowModel,
-    useReactTable,
+    rowPaginationFeature,
+    rowSelectionFeature,
+    rowSortingFeature,
+    sortFns,
+    tableFeatures,
+    useTable,
     type ColumnDef,
     type OnChangeFn,
     type PaginationState,
+    type RowData,
     type RowSelectionState,
     type SortingState,
-    type VisibilityState,
+    type ColumnVisibilityState,
 } from "@tanstack/react-table";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, MoreHorizontal } from "lucide-react";
@@ -41,6 +47,17 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+
+const dataTableFeatures = tableFeatures({
+    columnVisibilityFeature,
+    rowPaginationFeature,
+    rowSelectionFeature,
+    rowSortingFeature,
+    sortedRowModel: createSortedRowModel(),
+    sortFns,
+});
+
+type DataTableFeatures = typeof dataTableFeatures;
 
 type DataTablePagination = {
     pageIndex: number;
@@ -105,9 +122,9 @@ type DataTableSorting = {
     manual?: boolean;
 };
 
-type DataTableProps<TData, TValue = unknown> = {
+type DataTableProps<TData extends RowData> = {
     data: TData[];
-    columns: ColumnDef<TData, TValue>[];
+    columns: ColumnDef<DataTableFeatures, TData>[];
 
     isLoading?: boolean;
     isError?: boolean;
@@ -149,7 +166,7 @@ function resolveMaybeFn<TData, TValue>(value: MaybeFn<TData, TValue> | undefined
     return value;
 }
 
-function getColumnLabel<TData>(column: Column<TData>): string {
+function getColumnLabel<TData extends RowData>(column: Column<DataTableFeatures, TData>): string {
     const header = column.columnDef.header;
     if (typeof header === "string") return header;
     if ("accessorKey" in column.columnDef && typeof column.columnDef.accessorKey === "string") {
@@ -158,7 +175,7 @@ function getColumnLabel<TData>(column: Column<TData>): string {
     return column.id;
 }
 
-export function DataTable<TData, TValue = unknown>({
+export function DataTable<TData extends RowData>({
     data,
     columns,
     isLoading = false,
@@ -176,9 +193,9 @@ export function DataTable<TData, TValue = unknown>({
     toolbar,
     onRowClick,
     getRowClassName,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
     const [internalQuery, setInternalQuery] = useState("");
-    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+    const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({});
     const [internalRowSelection, setInternalRowSelection] = useState<RowSelectionState>({});
     const [internalSorting, setInternalSorting] = useState<SortingState>([]);
     const selectorConfig = typeof columnSelector === "object" ? columnSelector : undefined;
@@ -201,11 +218,11 @@ export function DataTable<TData, TValue = unknown>({
         return data.filter((row) => fn(row, searchValue));
     }, [data, search, searchValue]);
 
-    const tableColumns = useMemo<ColumnDef<TData, TValue>[]>(() => {
-        const nextColumns: ColumnDef<TData, TValue>[] = [...columns];
+    const tableColumns = useMemo<ColumnDef<DataTableFeatures, TData>[]>(() => {
+        const nextColumns: ColumnDef<DataTableFeatures, TData>[] = [...columns];
 
         if (hasRowSelection) {
-            const selectionColumn: ColumnDef<TData, TValue> = {
+            const selectionColumn: ColumnDef<DataTableFeatures, TData> = {
                 id: "__select",
                 enableHiding: false,
                 header: ({ table }) => (
@@ -238,7 +255,7 @@ export function DataTable<TData, TValue = unknown>({
 
         if (!rowActions) return nextColumns;
 
-        const actionsColumn: ColumnDef<TData, TValue> = {
+        const actionsColumn: ColumnDef<DataTableFeatures, TData> = {
             id: "__actions",
             header: () => rowActions.header ?? null,
             enableHiding: false,
@@ -328,15 +345,14 @@ export function DataTable<TData, TValue = unknown>({
         return nextColumns;
     }, [columns, hasRowSelection, rowActions]);
 
-    const table = useReactTable({
+    const table = useTable({
+        features: dataTableFeatures,
         data: filteredData,
         columns: tableColumns,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: hasSorting && !sortingConfig?.manual ? getSortedRowModel() : undefined,
         enableRowSelection: hasRowSelection,
         enableSorting: hasSorting,
         manualPagination: Boolean(pagination),
-        manualSorting: sortingConfig?.manual,
+        manualSorting: !hasSorting || sortingConfig?.manual,
         pageCount: pagination?.pageCount,
         getRowId: rowSelectionConfig?.getRowId,
         state: pagination
@@ -408,7 +424,7 @@ export function DataTable<TData, TValue = unknown>({
             const parsed = JSON.parse(raw) as unknown;
             if (!parsed || typeof parsed !== "object") return;
 
-            const nextVisibility: VisibilityState = {};
+            const nextVisibility: ColumnVisibilityState = {};
             for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
                 if (typeof value === "boolean") {
                     nextVisibility[key] = value;
