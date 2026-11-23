@@ -1,10 +1,11 @@
-- Objective: upgrade apps/api dependencies, especially latest NestJS, and align shared Nest packages.
-- Active skills: architecture, api-backend, test-writing.
-- Decisions made: API Nest common/core/platform/testing 12.6.0; config 12.1.1; CLI 12.0.15 and schematics 12.0.16; align modules Nest peers/dev dependencies including event-emitter 12.0.3.
-- TypeScript decision: API uses 6.0.3 because Nest schematics requires ^6 and ts-jest/typescript-eslint do not support 7; root/shared compiler stays unchanged.
-- Files changed: apps/api/package.json, tsconfig.json and jest.config.cjs; packages/modules/package.json and jest.config.cjs; pnpm-lock.yaml; this handoff.
-- Compatibility fixes: remove deprecated API baseUrl and declare node/jest ambient types; add webpack peer for Nest CLI; upgrade Jest 30 and run with VM modules; compile test TypeScript as CommonJS so Jest globals remain available while Nest ESM loads natively.
-- Verification: turbo typecheck for API/modules/database passed; turbo build for API and dependencies passed; both API suites passed (9 tests); ESLint 10 smoke check passed; complete compiled AppModule startup/login/middleware/auth guard/signup validation/error-filter smoke passed with DB/Supabase providers stubbed.
+- Objective: finish workspace upgrades, fix installed dependency drift, align TypeScript/Node, and migrate pnpm/build tooling; completed.
+- Active skills: architecture, file-naming, test-writing, api-backend for application regression coverage.
+- Decisions made: pnpm 12.21.0; Node 26 runtime/types; TypeScript ~6.0.3 across root/API/constants because current Nest/ESLint tooling excludes TypeScript 7; tsdown 0.23.7 replaces tsup in five libraries; shared Supabase 2.119.2, dotenv 18.0.10, rimraf 6.1.4.
+- Files changed: root/workspace/package manifests, lockfile, TS configs, .npmrc retained with original shamefully-hoist=false; equivalent pnpm 12 setting also present in workspace YAML; five tsdown configs replace tsup configs (types config uses .mts); database/src/client.ts; apps/api/src/main.module.spec.ts; this handoff.
+- Compatibility fixes: preserve ESM/CJS/declaration export filenames; build database schema/types subpaths; normalize native ESM Postgres.js default export for CJS bundles; remove deprecated baseUrl and make aliases relative; widen database seed-check rootDir; prevent constants/types typechecks overwriting bundles.
+- pnpm migration: build allowlist moved to allowBuilds; fresh lock generated after old Rollup entries violated new default 24-hour cooldown; policy retained; old lock backup is /tmp/saas-starter-lock-before-pnpm12.yaml.
+- Verification: pnpm typecheck passed (12 tasks); pnpm build passed (7 tasks, including API and web); all 3 API suites passed (12 tests); new main.module.spec.ts ESLint passed; 10 package export checks passed for ESM/CJS/declarations plus Nest class identity and Drizzle SQL compilation in both formats; repeat frozen install passed on pnpm 12.21.0; types config loader warning resolved and targeted rebuild/export check passed; git diff --check passed.
+- Version audit: actual module symlinks now resolve Nest 12/Jest 30; Supabase and Node types aligned; pnpm outdated --recursive --include-workspace-root lists only intentionally deferred TypeScript 7; only packages/database directly imports/declares Drizzle.
 - Remaining tasks: none.
-- Open questions/risks: outdated API list contains only intentionally retained TypeScript 6.0.3 versus latest 7.0.2; Jest ESM interop requires Node 24.9+ and tests passed on 26.12.1; no live database or Supabase operations tested, no full repository lint performed.
-- Exact next step: user review; changes are unstaged and uncommitted; commit only after explicit instruction.
+- Open questions/risks: live DB/seed operations and full existing-repo lint were not exercised; new test lint and stubbed application integration passed. pnpm optionally offers dependency agent skills; none were approved or linked.
+- Exact next step: user approved committing these upgrades; retain .npmrc as explicitly requested.

@@ -17,13 +17,13 @@
         "dist/**"
     ],
     "scripts": {
-        "build": "tsup",
-        "dev": "tsup --watch",
+        "build": "tsdown",
+        "dev": "tsdown --watch",
         "typecheck": "tsc -p tsconfig.json",
         "clean": "rimraf dist"
     },
     "dependencies": {
-        "@supabase/supabase-js": "^2.89.0",
+        "@supabase/supabase-js": "^2.119.2",
         "@repo/constants": "workspace:*"
     },
     "devDependencies": {}

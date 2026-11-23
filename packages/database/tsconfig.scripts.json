@@ -1,15 +1,16 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
+        "rootDir": "..",
         "paths": {
             "@/*": [
-                "src/*"
+                "./src/*"
             ],
             "@repo/database": [
-                "src/index.ts"
+                "./src/index.ts"
             ],
             "@repo/database/*": [
-                "src/*"
+                "./src/*"
             ]
         }
     },

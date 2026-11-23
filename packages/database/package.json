@@ -23,8 +23,8 @@
     }
   },
   "scripts": {
-    "dev": "tsup --watch",
-    "build": "pnpm clean && tsup",
+    "dev": "tsdown --watch",
+    "build": "pnpm clean && tsdown",
     "clean": "rimraf dist",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.scripts.json",
     "init-migration": "rm -rf migrations && pnpm generate",

@@ -16,8 +16,8 @@
         "dist"
     ],
     "scripts": {
-        "build": "tsup",
-        "dev": "tsup --watch",
+        "build": "tsdown",
+        "dev": "tsdown --watch",
         "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./jest.config.cjs",
         "typecheck": "tsc -p tsconfig.json",
         "clean": "rimraf dist"
@@ -27,7 +27,7 @@
         "@nestjs/config": "^12.1.1",
         "@nestjs/core": "^12.6.0",
         "@nestjs/event-emitter": "^12.0.3",
-        "@supabase/supabase-js": "^2.89.0",
+        "@supabase/supabase-js": "^2.119.2",
         "reflect-metadata": "^0.2.0",
         "rxjs": "^7"
     },
@@ -43,17 +43,17 @@
         "@repo/database": "workspace:*",
         "@repo/types": "workspace:*",
         "@repo/utils": "workspace:*",
-        "dotenv": "^17.2.4"
+        "dotenv": "^18.0.10"
     },
     "devDependencies": {
         "@nestjs/common": "^12.6.0",
         "@nestjs/config": "^12.1.1",
         "@nestjs/core": "^12.6.0",
-        "@supabase/supabase-js": "^2.89.0",
+        "@supabase/supabase-js": "^2.119.2",
         "@swc/jest": "^0.2.39",
         "@types/express": "^5.0.6",
         "@types/jest": "^30.0.0",
-        "@types/node": "^22.0.0",
+        "@types/node": "^26.6.6",
         "jest": "^30.5.2",
         "reflect-metadata": "^0.2.0",
         "rxjs": "^7.8.0",

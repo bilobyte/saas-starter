@@ -3,14 +3,12 @@ packages:
   - packages/*
   - packages/*/*
 
-ignoredBuiltDependencies:
-  - supabase
+shamefullyHoist: false
 
-onlyBuiltDependencies:
-  - '@nestjs/core'
-  - '@swc/core'
-  - esbuild
-  - sharp
-  - supabase
-
-# nodeLinker: hoisted # this solved the dep issues with expo
+allowBuilds:
+  '@nestjs/core': true
+  '@parcel/watcher': false
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  supabase: true
