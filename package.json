@@ -1,5 +1,5 @@
 {
-  "name": "saas-starter",
+  "name": "root",
   "version": "1.0.0",
   "scripts": {
     "dev": "turbo dev --filter=@repo/web --filter=@repo/api",
