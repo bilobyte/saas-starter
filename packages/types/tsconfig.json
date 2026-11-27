@@ -2,14 +2,14 @@
     "extends": "@repo/tsconfig/base.json",
     "compilerOptions": {
         "target": "ES2022",
+        "noEmit": true,
         "module": "ESNext",
         "moduleResolution": "bundler",
-        "baseUrl": ".",
         "outDir": "dist",
         "rootDir": "src",
         "paths": {
             "@/*": [
-                "src/*"
+                "./src/*"
             ]
         },
     },

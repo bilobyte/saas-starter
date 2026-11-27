@@ -1,4 +1,4 @@
-import { defineConfig } from "tsup";
+import { defineConfig } from "tsdown";
 
 export default defineConfig({
     entry: {
@@ -8,12 +8,15 @@ export default defineConfig({
         "principals": "src/principals.ts",
     },
     format: ["esm", "cjs"],
+    outExtensions: ({ format }) => ({
+        js: format === "es" ? ".js" : ".cjs",
+        dts: format === "es" ? ".d.ts" : ".d.cts",
+    }),
     outDir: "dist",
     dts: true,
     sourcemap: true,
     clean: true,
     target: "es2022",
-    splitting: false,
-    treeshake: true,
-    bundle: false
+    deps: { neverBundle: true },
+    unbundle: true
 });

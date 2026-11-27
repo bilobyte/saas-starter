@@ -1,5 +1,6 @@
-- Objective: migrate shared DTOs and HTTP contracts to Zod 4 and validate incoming API payloads.
-- Decisions: infer concrete types from schemas, compose get/list queries from optional entity-specific options, and register one global ZodValidationPipe.
-- Files changed: shared schemas and documentation in packages/types, API controllers, validation, tests, and supporting package configuration.
-- Verification: workspace typecheck passed and all 20 API tests passed.
-- Remaining tasks: none for the requested local commit.
+- Objective: reconcile main's tsdown migration with shared Zod 4 contracts and global API validation.
+- Active skills: types-package, test-writing.
+- Decisions: use main's tsdown builds, dual-format exports, TypeScript 6 and Supabase 2.119.2. Retain Zod 4.6.7 for the API and shared types.
+- Files reconciled: types and modules package manifests, pnpm lockfile, API application test setup, and this handoff.
+- Verification: frozen install, workspace typecheck, workspace build, all 23 API tests, and runtime Zod validation through both ESM and CommonJS package exports passed.
+- Remaining step: review the staged merge before committing.

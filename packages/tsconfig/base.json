@@ -17,6 +17,9 @@
         "noImplicitAny": false,
         "skipLibCheck": true,
         "incremental": false,
-        "outDir": "${configDir}/dist"
+        "outDir": "${configDir}/dist",
+        "types": [
+            "node"
+        ]
     }
 }
