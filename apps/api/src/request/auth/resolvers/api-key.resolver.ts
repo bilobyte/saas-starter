@@ -12,6 +12,7 @@ export class ApiKeyResolver implements AuthResolver {
         return typeof req.headers[HEADER_KEY__API_KEY] === "string";
     }
 
+    // UNCONFIGURED
     async resolve(req: Request): Promise<AuthContext> {
         const apiKey = req.headers[HEADER_KEY__API_KEY];
 

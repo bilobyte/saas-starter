@@ -14,7 +14,7 @@ export class AuthResolverService {
         private readonly apiKeyResolver: ApiKeyResolver,
     ) {
         this.resolvers = [
-            this.apiKeyResolver,
+            // this.apiKeyResolver, // UNCONFIGURED
             this.userSessionResolver,
         ];
     }
