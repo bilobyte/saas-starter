@@ -12,3 +12,5 @@ export class RepositoryError extends Error {
         this.cause = options?.cause;
     }
 }
+
+// todo: remove this file. already present in packages/modules/src/common/repository-error.ts

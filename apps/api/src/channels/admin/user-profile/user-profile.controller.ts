@@ -1,6 +1,6 @@
 import { Controller, Get, Body, Param, Patch } from '@nestjs/common';
 import { CHANNELS } from '@repo/constants/channels';
-import { AdminUserProfileResponse, AdminUserProfileUpdateInput, UserSessionPrincipal } from '@repo/types';
+import { AdminUserProfileResponse, AdminUserProfileUpdateInput, AdminUserProfileUpdateInputSchema, UserSessionPrincipal } from '@repo/types';
 import { CurrentUser } from '@/request/decorators/current-user.decorator';
 import { ServiceCtx } from '@/request/decorators/service-ctx.decorator';
 import { UseChannel } from '@/request/decorators/channel.decorator';
@@ -29,7 +29,7 @@ export class AdminUserProfileController {
     async updateMyProfile(
         @ServiceCtx() ctx: ServiceContext,
         @CurrentUser() user: UserSessionPrincipal,
-        @Body() input: AdminUserProfileUpdateInput,
+        @Body({ schema: AdminUserProfileUpdateInputSchema }) input: AdminUserProfileUpdateInput,
     ): Promise<AdminUserProfileResponse> {
         const profile = await this.userProfileService.update(ctx, user.id, input);
         return {
@@ -52,7 +52,7 @@ export class AdminUserProfileController {
     async updateProfile(
         @ServiceCtx() ctx: ServiceContext,
         @Param('id') id: string,
-        @Body() input: AdminUserProfileUpdateInput,
+        @Body({ schema: AdminUserProfileUpdateInputSchema }) input: AdminUserProfileUpdateInput,
     ): Promise<AdminUserProfileResponse> {
         const profile = await this.userProfileService.update(ctx, id, input);
         return {

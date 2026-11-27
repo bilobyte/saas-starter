@@ -2,6 +2,7 @@ import { INestApplication, UnauthorizedException } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { AllExceptionFilter } from "@/common/filters/all-exception.filter";
+import { ZodValidationPipe } from "@/common/pipes/zod-validation.pipe";
 import { PublicAuthController } from "./public-auth.controller";
 import { PublicAuthService } from "./public-auth.service";
 
@@ -25,6 +26,7 @@ describe("PublicAuthController", () => {
 
     app = moduleRef.createNestApplication();
     app.useGlobalFilters(new AllExceptionFilter());
+    app.useGlobalPipes(new ZodValidationPipe());
     await app.init();
   });
 
@@ -86,6 +88,37 @@ describe("PublicAuthController", () => {
         session: expect.objectContaining({ access_token: "a" }),
       })
     );
+  });
+
+  it.each([
+    ["/auth/signup", { email: "test@example.com", password: "password123" }],
+    ["/auth/signup", { email: "test@example.com", password: "        ", name: "Max", phone: "+49" }],
+    ["/auth/login", { email: "invalid", password: "secret" }],
+    ["/auth/login", { email: "test@example.com" }],
+    ["/auth/login", { email: "test@example.com", password: 123 }],
+    ["/auth/login", { email: "test@example.com", password: "secret", role: "admin" }],
+    ["/auth/signup", { email: "test@example.com", password: "short", name: "Max", phone: "+49" }],
+    ["/auth/signup", { email: "test@example.com", password: "password123", name: " ", phone: "+49" }],
+  ])("POST %s rejects invalid input before calling services", async (url, payload) => {
+    const res = await request(app.getHttpServer()).post(url).send(payload).expect(400);
+    expect(res.body).toEqual({
+      status: 400,
+      code: "VALIDATION_ERROR",
+      message: "Request validation failed",
+      details: expect.any(Array),
+    });
+    expect(authService.login).not.toHaveBeenCalled();
+    expect(authService.signup).not.toHaveBeenCalled();
+  });
+
+  it("POST /auth/signup passes parsed values to the service", async () => {
+    authService.signup.mockResolvedValue({});
+    await request(app.getHttpServer()).post("/auth/signup").send({
+      email: "test@example.com", password: " password123 ", name: " Max ", phone: " +49 ",
+    }).expect(201);
+    expect(authService.signup).toHaveBeenCalledWith({
+      email: "test@example.com", password: " password123 ", name: "Max", phone: "+49",
+    });
   });
 
   it("POST /auth/login returns exception filter payload on unauthorized", async () => {

@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from "@nestjs/common";
 import { CHANNELS } from "@repo/constants/channels";
-import { AdminLoginInput, LoginSuccess } from "@repo/types";
+import { AdminLoginInput, AdminLoginInputSchema, AdminLoginResponse } from "@repo/types";
 import { Public } from "@/request/decorators/public.decorator";
 import { UseChannel } from "@/request/decorators/channel.decorator";
 import { AdminAuthService } from "./admin-auth.service";
@@ -12,7 +12,7 @@ export class AdminAuthController {
 
     @Public()
     @Post('login')
-    async login(@Body() body: AdminLoginInput): Promise<LoginSuccess> {
+    async login(@Body({ schema: AdminLoginInputSchema }) body: AdminLoginInput): Promise<AdminLoginResponse> {
         return await this.authService.login({
             email: body.email,
             password: body.password

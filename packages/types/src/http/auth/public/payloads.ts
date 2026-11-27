@@ -1,4 +1,8 @@
-import { LoginInput, SignupInput } from "../common";
+import { z } from "zod";
+import { LoginInputSchema, SignupInputSchema } from "../common/payloads";
 
-export type PublicSignupInput = SignupInput;
-export type PublicLoginInput = LoginInput;
+export const PublicSignupInputSchema = SignupInputSchema;
+export type PublicSignupInput = z.infer<typeof PublicSignupInputSchema>;
+
+export const PublicLoginInputSchema = LoginInputSchema;
+export type PublicLoginInput = z.infer<typeof PublicLoginInputSchema>;

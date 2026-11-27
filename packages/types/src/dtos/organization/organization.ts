@@ -1,15 +1,18 @@
-export interface OrganizationDto {
-    id: string;
-    name: string;
-    created_at: string;
-    updated_at: string;
-}
+import { z } from "zod";
+import { IsoDateTimeStringSchema } from "../common";
 
-export interface CreateOrganizationDto {
-    id?: string;
-    name: string;
-}
+export const OrganizationSchema = z.strictObject({
+    id: z.string(),
+    name: z.string(),
+    created_at: IsoDateTimeStringSchema,
+    updated_at: IsoDateTimeStringSchema,
+});
+export type OrganizationDto = z.infer<typeof OrganizationSchema>;
 
-export interface UpdateOrganizationDto {
-    name?: string;
-}
+export const CreateOrganizationSchema = OrganizationSchema.pick({ name: true }).extend({
+    id: OrganizationSchema.shape.id.optional(),
+});
+export type CreateOrganizationDto = z.infer<typeof CreateOrganizationSchema>;
+
+export const UpdateOrganizationSchema = CreateOrganizationSchema.omit({ id: true }).partial();
+export type UpdateOrganizationDto = z.infer<typeof UpdateOrganizationSchema>;

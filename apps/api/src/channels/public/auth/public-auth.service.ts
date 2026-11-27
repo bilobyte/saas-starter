@@ -21,7 +21,6 @@ export class PublicAuthService {
     constructor(private readonly authUserService: AuthUserService) { }
 
     async signup(input: PublicSignupInput): Promise<PublicAuthResponse> {
-        this.validateSignupInput(input);
         const { first_name, last_name } = splitName(input.name);
         const ctx: ServiceContext = {
             scope: {
@@ -83,22 +82,6 @@ export class PublicAuthService {
         }
 
         return session as PublicAuthResponse;
-    }
-
-    private validateSignupInput(input: PublicSignupInput) {
-        if (!input.email?.trim() || !input.password?.trim() || !input.name?.trim() || !input.phone?.trim()) {
-            throw new BadRequestException({
-                code: "VALIDATION_ERROR",
-                message: "Missing required fields",
-            });
-        }
-
-        if (input.password.length < 8) {
-            throw new BadRequestException({
-                code: "VALIDATION_ERROR",
-                message: "Password must be at least 8 characters",
-            });
-        }
     }
 }
 

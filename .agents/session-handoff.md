@@ -1,10 +1,5 @@
-- Objective: upgrade apps/api dependencies, especially latest NestJS, and align shared Nest packages.
-- Active skills: architecture, api-backend, test-writing.
-- Decisions made: API Nest common/core/platform/testing 12.6.0; config 12.1.1; CLI 12.0.15 and schematics 12.0.16; align modules Nest peers/dev dependencies including event-emitter 12.0.3.
-- TypeScript decision: API uses 6.0.3 because Nest schematics requires ^6 and ts-jest/typescript-eslint do not support 7; root/shared compiler stays unchanged.
-- Files changed: apps/api/package.json, tsconfig.json and jest.config.cjs; packages/modules/package.json and jest.config.cjs; pnpm-lock.yaml; this handoff.
-- Compatibility fixes: remove deprecated API baseUrl and declare node/jest ambient types; add webpack peer for Nest CLI; upgrade Jest 30 and run with VM modules; compile test TypeScript as CommonJS so Jest globals remain available while Nest ESM loads natively.
-- Verification: turbo typecheck for API/modules/database passed; turbo build for API and dependencies passed; both API suites passed (9 tests); ESLint 10 smoke check passed; complete compiled AppModule startup/login/middleware/auth guard/signup validation/error-filter smoke passed with DB/Supabase providers stubbed.
-- Remaining tasks: none.
-- Open questions/risks: outdated API list contains only intentionally retained TypeScript 6.0.3 versus latest 7.0.2; Jest ESM interop requires Node 24.9+ and tests passed on 26.12.1; no live database or Supabase operations tested, no full repository lint performed.
-- Exact next step: user review; changes are unstaged and uncommitted; commit only after explicit instruction.
+- Objective: migrate shared DTOs and HTTP contracts to Zod 4 and validate incoming API payloads.
+- Decisions: infer concrete types from schemas, compose get/list queries from optional entity-specific options, and register one global ZodValidationPipe.
+- Files changed: shared schemas and documentation in packages/types, API controllers, validation, tests, and supporting package configuration.
+- Verification: workspace typecheck passed and all 20 API tests passed.
+- Remaining tasks: none for the requested local commit.

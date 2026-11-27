@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   ConflictException,
   UnauthorizedException,
 } from "@nestjs/common";
@@ -67,32 +66,6 @@ describe("PublicAuthService", () => {
         session: expect.objectContaining({ access_token: "a" }),
       })
     );
-  });
-
-  it("signup rejects missing fields", async () => {
-    const { service } = createSubject();
-
-    await expect(
-      service.signup({
-        email: "",
-        password: "password123",
-        name: "",
-        phone: "",
-      })
-    ).rejects.toBeInstanceOf(BadRequestException);
-  });
-
-  it("signup rejects short password", async () => {
-    const { service } = createSubject();
-
-    await expect(
-      service.signup({
-        email: "test@example.com",
-        password: "123",
-        name: "Max",
-        phone: "+49",
-      })
-    ).rejects.toBeInstanceOf(BadRequestException);
   });
 
   it("signup maps duplicate email errors to conflict", async () => {

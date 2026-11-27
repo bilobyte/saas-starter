@@ -47,8 +47,15 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
 
 ## Contract shape conventions
 
-- Always use `camelCase` for type attribute keys in DTOs and HTTP contracts.
-- Prefer composition/extension (`extends`, `Omit`) over duplicating large shapes.
+- Define owned DTOs and HTTP contracts as Zod 4 schemas, with types derived via `z.infer`.
+- Use `z.strictObject` for owned object shapes and compose with `pick`, `omit`, `extend`, and `partial`.
+- Export `<Entity>Schema` next to `<Entity>Dto`, and `<ContractName>Schema` next to HTTP aliases.
+- Reuse the same schema when DTO and transport shapes match; do not duplicate shape declarations.
+- Preserve SDK-owned Supabase user/session types and internal request context types.
+- Attach shared input schemas with NestJS 12 `@Body({ schema })` / `@Query({ schema })`; the global `ZodValidationPipe` validates with Zod 4 `safeParseAsync` and returns parsed values. Do not instantiate pipes in controllers.
+
+- Preserve existing wire keys; this starter uses `snake_case` in its DTOs. Avoid casing changes during schema migrations.
+- Prefer schema composition over duplicating large shapes.
 - Alias DTOs instead of redefining request bodies when the transport shape is identical.
 - Channel-specific `payloads.ts` files should stay thin; if they only alias a shared/common payload type, that is acceptable.
 - Keep API client shared types (`ApiResponse`, `ApiError`, `BaseApiErrorCode`) in `http/common/response.ts`.

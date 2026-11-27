@@ -1,3 +1,5 @@
-import { LoginInput } from "../common";
+import { z } from "zod";
+import { LoginInputSchema } from "../common/payloads";
 
-export type AdminLoginInput = LoginInput;
+export const AdminLoginInputSchema = LoginInputSchema;
+export type AdminLoginInput = z.infer<typeof AdminLoginInputSchema>;

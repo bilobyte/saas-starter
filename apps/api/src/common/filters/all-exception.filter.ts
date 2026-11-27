@@ -54,7 +54,7 @@ export class AllExceptionFilter implements ExceptionFilter {
             const response = exception.getResponse();
             const payload = typeof response === "object" ? (response as ApiError) : null;
 
-            // ValidationPipe errors come as { message: string[], error: 'Bad Request' }
+            // Nest validation errors may come as { message: string[], error: 'Bad Request' }
             const rawMessage = payload?.message ?? exception.message;
             const message = Array.isArray(rawMessage) ? rawMessage.join(", ") : String(rawMessage);
 

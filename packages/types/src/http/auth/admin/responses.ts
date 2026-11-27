@@ -1,3 +1,3 @@
-import { LoginSuccess } from "../common";
+import type { LoginSuccess } from "../common";
 
-export interface AdminLoginResponse extends LoginSuccess { }
+export type AdminLoginResponse = LoginSuccess;

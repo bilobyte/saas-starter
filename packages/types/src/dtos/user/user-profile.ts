@@ -1,33 +1,36 @@
-export interface UserProfileDto {
-    user_id: string;
+import { z } from "zod";
+import { IsoDateTimeStringSchema } from "../common";
 
-    email: string;
-    first_name: string | null;
-    last_name: string | null;
-    display_name: string | null;
+export const UserProfileSchema = z.strictObject({
+    user_id: z.string(),
+    email: z.email(),
+    first_name: z.string().nullable(),
+    last_name: z.string().nullable(),
+    display_name: z.string().nullable(),
+    phone: z.string().nullable(),
+    avatar_url: z.string().nullable(),
+    created_at: IsoDateTimeStringSchema,
+    updated_at: IsoDateTimeStringSchema,
+});
+export type UserProfileDto = z.infer<typeof UserProfileSchema>;
 
-    phone: string | null;
-    avatar_url: string | null;
+export const CreateUserProfileSchema = UserProfileSchema.omit({
+    created_at: true,
+    updated_at: true,
+}).partial({
+    last_name: true,
+    display_name: true,
+    phone: true,
+    avatar_url: true,
+}).extend({
+    first_name: z.string(),
+});
+export type CreateUserProfileDto = z.infer<typeof CreateUserProfileSchema>;
 
-    created_at: string;
-    updated_at: string;
-}
-
-export interface CreateUserProfileDto {
-    user_id: string;
-    email: string;
-    first_name: string;
-    last_name?: string | null;
-    display_name?: string | null;
-    phone?: string | null;
-    avatar_url?: string | null;
-}
-
-export interface UpdateUserProfileDto {
-    display_name?: string | null;
-    phone?: string | null;
-    avatar_url?: string | null;
-    first_name?: string | null;
-    last_name?: string | null;
-}
-
+export const UpdateUserProfileSchema = UserProfileSchema.omit({
+    user_id: true,
+    email: true,
+    created_at: true,
+    updated_at: true,
+}).partial();
+export type UpdateUserProfileDto = z.infer<typeof UpdateUserProfileSchema>;

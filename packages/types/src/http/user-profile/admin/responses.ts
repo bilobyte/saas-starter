@@ -1,5 +1,7 @@
-import { AdminUserProfile } from "./entities";
+import { z } from "zod";
+import { AdminUserProfileSchema } from "./entities";
 
-export interface AdminUserProfileResponse {
-    profile: AdminUserProfile;
- }
+export const AdminUserProfileResponseSchema = z.strictObject({
+    profile: AdminUserProfileSchema,
+});
+export type AdminUserProfileResponse = z.infer<typeof AdminUserProfileResponseSchema>;

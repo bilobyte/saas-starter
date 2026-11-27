@@ -1,3 +1,5 @@
+import { z } from "zod";
 import { USER_ROLES } from "@repo/constants/user-roles";
 
-export type UserRole = (typeof USER_ROLES)[keyof typeof USER_ROLES];
+export const UserRoleSchema = z.enum(USER_ROLES);
+export type UserRole = z.infer<typeof UserRoleSchema>;

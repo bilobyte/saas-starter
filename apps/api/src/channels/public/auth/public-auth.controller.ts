@@ -4,6 +4,8 @@ import { Public } from "@/request/decorators/public.decorator";
 import { UseChannel } from "@/request/decorators/channel.decorator";
 import {
     PublicAuthResponse,
+    PublicLoginInputSchema,
+    PublicSignupInputSchema,
     PublicLoginInput,
     PublicSignupInput,
 } from "@repo/types";
@@ -16,12 +18,12 @@ export class PublicAuthController {
     constructor(private readonly authService: PublicAuthService) { }
 
     @Post("signup")
-    async signup(@Body() body: PublicSignupInput): Promise<PublicAuthResponse> {
+    async signup(@Body({ schema: PublicSignupInputSchema }) body: PublicSignupInput): Promise<PublicAuthResponse> {
         return this.authService.signup(body);
     }
 
     @Post("login")
-    async login(@Body() body: PublicLoginInput): Promise<PublicAuthResponse> {
+    async login(@Body({ schema: PublicLoginInputSchema }) body: PublicLoginInput): Promise<PublicAuthResponse> {
         return this.authService.login(body);
     }
 }

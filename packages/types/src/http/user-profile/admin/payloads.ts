@@ -1,3 +1,5 @@
-import { UserProfileUpdateInput } from "../common";
+import { z } from "zod";
+import { UserProfileUpdateInputSchema } from "../common";
 
-export type AdminUserProfileUpdateInput = UserProfileUpdateInput;
+export const AdminUserProfileUpdateInputSchema = UserProfileUpdateInputSchema;
+export type AdminUserProfileUpdateInput = z.infer<typeof AdminUserProfileUpdateInputSchema>;
