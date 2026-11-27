@@ -1,6 +1,7 @@
-- Objective: reconcile main's tsdown migration with shared Zod 4 contracts and global API validation.
-- Active skills: types-package, test-writing.
-- Decisions: use main's tsdown builds, dual-format exports, TypeScript 6 and Supabase 2.119.2. Retain Zod 4.6.7 for the API and shared types.
-- Files reconciled: types and modules package manifests, pnpm lockfile, API application test setup, and this handoff.
-- Verification: frozen install, workspace typecheck, workspace build, all 23 API tests, and runtime Zod validation through both ESM and CommonJS package exports passed.
-- Remaining step: review the staged merge before committing.
+- Objective — migrate workspace typechecking to TypeScript 7 on the new chore/typescript-7 branch in this working tree.
+- Active skills — none. Changes are limited to compiler tooling.
+- Decision — typescript7 supplies native tsc 7.0.2. The typescript dependency supplies the 6.0.2 JavaScript API for existing tool integrations.
+- Files changed — root, apps/api, packages/constants and packages/modules package.json files, pnpm-lock.yaml and this handoff.
+- Verified — frozen install, peer dependencies, tsc version in every workspace, all 12 uncached typecheck pipeline tasks, all 7 uncached builds and all 23 API tests.
+- Remaining tasks and open risks — no outstanding migration failures. Interactive dev servers were not exercised.
+- Next step — migration complete.
