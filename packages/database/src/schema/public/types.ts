@@ -1,6 +1,6 @@
 import { type InferSelectModel, type InferInsertModel } from "drizzle-orm";
 import { organizationsTable } from "./organization";
-import { userProfileTable } from "./user-profile";
+import { userProfilesTable } from "./user-profile";
 
 // ============================================================
 // ORGANIZATION
@@ -15,7 +15,7 @@ export type OrganizationUpdate = Partial<OrganizationInsert>;
 // USER PROFILE
 // ============================================================
 
-export type UserProfileSelect = InferSelectModel<typeof userProfileTable>;
+export type UserProfileSelect = InferSelectModel<typeof userProfilesTable>;
 export type UserProfileRow = UserProfileSelect;
-export type UserProfileInsert = InferInsertModel<typeof userProfileTable>;
+export type UserProfileInsert = InferInsertModel<typeof userProfilesTable>;
 export type UserProfileUpdate = Partial<UserProfileInsert>;

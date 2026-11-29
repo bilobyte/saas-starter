@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { UserProfileRow, UserProfileUpdate, userProfileTable, eq } from '@repo/database';
+import { UserProfileRow, UserProfileUpdate, userProfilesTable, eq } from '@repo/database';
 import { RepositoryError } from '../common/repository-error';
 import { Repository } from '../types';
 import { UserProfileInsert } from '@repo/database';
@@ -8,10 +8,10 @@ import { UserProfileInsert } from '@repo/database';
 export class UserProfileRepository extends Repository {
     async upsert(input: UserProfileInsert): Promise<UserProfileRow> {
         const [profile] = await this.tx
-            .insert(userProfileTable)
+            .insert(userProfilesTable)
             .values(input)
             .onConflictDoUpdate({
-                target: userProfileTable.user_id,
+                target: userProfilesTable.user_id,
                 set: {
                     email: input.email,
                     first_name: input.first_name,
@@ -31,7 +31,7 @@ export class UserProfileRepository extends Repository {
     }
 
     async create(input: UserProfileInsert): Promise<UserProfileRow> {
-        const [profile] = await this.tx.insert(userProfileTable)
+        const [profile] = await this.tx.insert(userProfilesTable)
             .values({
                 user_id: input.user_id,
                 email: input.email,
@@ -46,16 +46,16 @@ export class UserProfileRepository extends Repository {
     }
 
     async findById(userId: string): Promise<UserProfileRow | null> {
-        const profile = await this.tx.query.userProfileTable.findFirst({
-            where: eq(userProfileTable.user_id, userId)
+        const profile = await this.tx.query.userProfilesTable.findFirst({
+            where: eq(userProfilesTable.user_id, userId)
         });
         return profile || null;
     }
 
     async update(userId: string, input: UserProfileUpdate): Promise<UserProfileRow> {
-        const [profile] = await this.tx.update(userProfileTable)
+        const [profile] = await this.tx.update(userProfilesTable)
             .set(input)
-            .where(eq(userProfileTable.user_id, userId))
+            .where(eq(userProfilesTable.user_id, userId))
             .returning();
 
         if (!profile) {
@@ -66,11 +66,11 @@ export class UserProfileRepository extends Repository {
 
     /** todo: implement. Wont ever do this except with filtering */
     async list(): Promise<UserProfileRow[]> {
-        return this.tx.query.userProfileTable.findMany();
+        return this.tx.query.userProfilesTable.findMany();
     }
 
     async delete(userId: string): Promise<void> {
-        await this.tx.delete(userProfileTable).where(eq(userProfileTable.user_id, userId));
+        await this.tx.delete(userProfilesTable).where(eq(userProfilesTable.user_id, userId));
     }
 }
 
