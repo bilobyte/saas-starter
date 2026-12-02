@@ -78,12 +78,12 @@ Generic helpers accept schemas, so concrete contracts also have runtime validati
 import { z } from "zod";
 import { createListParamsSchema, createPaginatedResponseSchema } from "@repo/types";
 
-const ExampleListQuerySchema = createListParamsSchema({
+const ExampleListSchema = createListParamsSchema({
     relations: ["owner"],
     filter: { name: z.string().optional() },
     orderFields: ["created_at", "count"],
 });
-type ExampleListQuery = z.infer<typeof ExampleListQuerySchema>;
+type ExampleList = z.infer<typeof ExampleListSchema>;
 
 const ExampleListResponseSchema = createPaginatedResponseSchema(
     z.strictObject({ items: z.array(ExampleSchema) }),
