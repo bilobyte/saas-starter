@@ -43,13 +43,32 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
 - HTTP responses:
   - `Admin<Entity>Response`, `Public<Entity>Response`, paginated responses via `PaginatedResponse`.
 - Query types:
+  - Define `<Entity>GetQuerySchema` and `<Entity>ListQuerySchema` in the channel’s `queries.ts`. For the API channel, use `http/<domain>/api/queries.ts`. Export both schemas and their inferred types through the channel’s `index.ts`.
+  - Use `createGetParamsSchema` and `createListParamsSchema` from `http/common`. When both operations support the same includes, pass the same `as const` list of relation names to both. The route path supplies the resource ID.
   - Prefer shared unprefixed query aliases first; add channel-prefixed variants only when a channel truly diverges.
+
+Example for `http/visit/api/queries.ts`:
+
+```ts
+import type { z } from "zod";
+import { createGetParamsSchema, createListParamsSchema } from "../../common";
+
+const relations = ["project", "location", "assignees", "teams"] as const;
+
+export const VisitGetQuerySchema = createGetParamsSchema({ relations });
+export type VisitGetQuery = z.infer<typeof VisitGetQuerySchema>;
+
+export const VisitListQuerySchema = createListParamsSchema({ relations });
+export type VisitListQuery = z.infer<typeof VisitListQuerySchema>;
+```
 
 ## Contract shape conventions
 
 - Define owned DTOs and HTTP contracts as Zod 4 schemas, with types derived via `z.infer`.
 - Use `z.strictObject` for owned object shapes and compose with `pick`, `omit`, `extend`, and `partial`.
-- Export `<Entity>Schema` next to `<Entity>Dto`, and `<ContractName>Schema` next to HTTP aliases.
+- Pair each DTO type with its full type name plus `Schema`, for example `UserProfileDtoSchema` and `CreateUserProfileDtoSchema`.
+- In HTTP `entities.ts`, export the client-facing `<Entity>Schema` and infer `<Entity>` from it. Response schemas use that HTTP entity. When both shapes match, alias the DTO schema there.
+- Export `<ContractName>Schema` alongside each HTTP contract type.
 - Reuse the same schema when DTO and transport shapes match; do not duplicate shape declarations.
 - Preserve SDK-owned Supabase user/session types and internal request context types.
 - Attach shared input schemas with NestJS 12 `@Body({ schema })` / `@Query({ schema })`; the global `ZodValidationPipe` validates with Zod 4 `safeParseAsync` and returns parsed values. Do not instantiate pipes in controllers.

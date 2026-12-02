@@ -2,7 +2,7 @@ import { z } from "zod";
 import { UserRoleSchema } from "../../context/roles";
 import type { UserRole } from "../../context/roles";
 import type { AuthUser as SupabaseAuthUser } from "@supabase/supabase-js";
-import { CreateUserProfileSchema } from "./user-profile";
+import { CreateUserProfileDtoSchema } from "./user-profile";
 
 // Supabase owns the user shape; only the application metadata is specialized here.
 export type AuthUser = SupabaseAuthUser & {
@@ -12,9 +12,9 @@ export type AuthUser = SupabaseAuthUser & {
     };
 };
 
-export const CreateAuthUserSchema = CreateUserProfileSchema.omit({ user_id: true }).extend({
+export const CreateAuthUserDtoSchema = CreateUserProfileDtoSchema.omit({ user_id: true }).extend({
     password: z.string().min(8),
     role: UserRoleSchema,
     organization_id: z.string(),
 });
-export type CreateAuthUserDto = z.infer<typeof CreateAuthUserSchema>;
+export type CreateAuthUserDto = z.infer<typeof CreateAuthUserDtoSchema>;

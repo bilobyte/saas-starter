@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { IsoDateTimeStringSchema } from "../common";
 
-export const UserProfileSchema = z.strictObject({
+export const UserProfileDtoSchema = z.strictObject({
     user_id: z.string(),
     email: z.email(),
     first_name: z.string().nullable(),
@@ -12,9 +12,9 @@ export const UserProfileSchema = z.strictObject({
     created_at: IsoDateTimeStringSchema,
     updated_at: IsoDateTimeStringSchema,
 });
-export type UserProfileDto = z.infer<typeof UserProfileSchema>;
+export type UserProfileDto = z.infer<typeof UserProfileDtoSchema>;
 
-export const CreateUserProfileSchema = UserProfileSchema.omit({
+export const CreateUserProfileDtoSchema = UserProfileDtoSchema.omit({
     created_at: true,
     updated_at: true,
 }).partial({
@@ -25,12 +25,12 @@ export const CreateUserProfileSchema = UserProfileSchema.omit({
 }).extend({
     first_name: z.string(),
 });
-export type CreateUserProfileDto = z.infer<typeof CreateUserProfileSchema>;
+export type CreateUserProfileDto = z.infer<typeof CreateUserProfileDtoSchema>;
 
-export const UpdateUserProfileSchema = UserProfileSchema.omit({
+export const UpdateUserProfileDtoSchema = UserProfileDtoSchema.omit({
     user_id: true,
     email: true,
     created_at: true,
     updated_at: true,
 }).partial();
-export type UpdateUserProfileDto = z.infer<typeof UpdateUserProfileSchema>;
+export type UpdateUserProfileDto = z.infer<typeof UpdateUserProfileDtoSchema>;

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { UserProfileSchema } from "../../../dtos/user/user-profile";
+import { UserProfileDtoSchema } from "../../../dtos/user/user-profile";
 
-export const AdminUserProfileSchema = UserProfileSchema;
-export type AdminUserProfile = z.infer<typeof AdminUserProfileSchema>;
+export const UserProfileSchema = UserProfileDtoSchema;
+export type UserProfile = z.infer<typeof UserProfileSchema>;

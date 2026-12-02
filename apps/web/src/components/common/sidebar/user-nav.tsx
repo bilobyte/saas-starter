@@ -32,9 +32,9 @@ import { Settings, LogOut, MoreHorizontal, UserIcon } from "lucide-react";
 
 import { useMyProfile } from "@/modules/user-profile/hooks";
 import { useProfileDialog } from "@/modules/user-profile/context";
-import type { AdminUserProfile } from "@repo/types";
+import type { UserProfile } from "@repo/types";
 
-function getInitials(user?: Partial<AdminUserProfile> | null) {
+function getInitials(user?: Partial<UserProfile> | null) {
     const display = (user?.display_name ?? "").trim();
     if (display) return display.slice(0, 1).toUpperCase();
 
@@ -48,7 +48,7 @@ function getInitials(user?: Partial<AdminUserProfile> | null) {
     return "U";
 }
 
-function getDisplayName(user?: Partial<AdminUserProfile> | null) {
+function getDisplayName(user?: Partial<UserProfile> | null) {
     const dn = (user?.display_name ?? "").trim();
     if (dn) return dn;
 
@@ -60,7 +60,7 @@ function getDisplayName(user?: Partial<AdminUserProfile> | null) {
     return "Administrator";
 }
 
-function getSecondary(user?: Partial<AdminUserProfile> | null) {
+function getSecondary(user?: Partial<UserProfile> | null) {
     const email = (user?.email ?? "").trim();
     if (email) return email;
     return "—";
@@ -68,7 +68,7 @@ function getSecondary(user?: Partial<AdminUserProfile> | null) {
 
 export function UserNav() {
     const { data: user, isLoading, isError } = useMyProfile() as {
-        data?: AdminUserProfile;
+        data?: UserProfile;
         isLoading: boolean;
         isError?: boolean;
     };

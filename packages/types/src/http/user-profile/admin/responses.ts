@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { AdminUserProfileSchema } from "./entities";
+import { UserProfileSchema } from "./entities";
 
 export const AdminUserProfileResponseSchema = z.strictObject({
-    profile: AdminUserProfileSchema,
+    profile: UserProfileSchema,
 });
 export type AdminUserProfileResponse = z.infer<typeof AdminUserProfileResponseSchema>;

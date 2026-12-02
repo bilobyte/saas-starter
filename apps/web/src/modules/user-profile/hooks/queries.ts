@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { getMyProfile } from "../api";
 import { PROFILE_KEYS } from "./keys";
-import type { AdminUserProfile } from "@repo/types";
+import type { UserProfile } from "@repo/types";
 
 export function useMyProfile() {
     return useQuery({
         queryKey: PROFILE_KEYS.me(),
-        queryFn: async (): Promise<AdminUserProfile> => {
+        queryFn: async (): Promise<UserProfile> => {
             const { error, data } = await getMyProfile();
             if (error) throw new Error(error.message);
             return data.profile;
