@@ -66,7 +66,6 @@ export function createFilterParamsSchema<TFilter extends z.ZodRawShape = never>(
 }
 
 
-
 /**
  * Parses optional pagination fields as nonnegative integers.
  * @example
@@ -86,8 +85,9 @@ export type PaginationParams = z.infer<typeof PaginationParamsSchema>;
  * Supports pagination and withDeleted by default. Supply options to allow
  * specific relations, filter fields, or order fields. Each filter field takes a Zod schema.
  * @example
- * const query = createListParamsSchema({ filter: { active: z.boolean() }, orderFields: ["count"] });
- * query.decode({ filter: { active: true }, order: "-count" });
+ * const UserListSchema = createListParamsSchema({ filter: { active: z.boolean() }, orderFields: ["count"] });
+ * type UserList = z.infer<typeof UserListSchema>;
+ * UserListSchema.decode({ filter: { active: true }, order: "-count" });
  * createListParamsSchema().parse({ pagination: { limit: 20 } });
  */
 export function createListParamsSchema<
@@ -114,9 +114,9 @@ export function createListParamsSchema<
 /**
  * Allows a get query to include any of the configured relations.
  * @example
- * const userGetSchema = createGetParamsSchema({ relations: ["profile"] });
- * type UserGetParams = z.infer<typeof userGetSchema>;
- * userGetSchema.decode({ include: ["profile"] });
+ * const UserGetSchema = createGetParamsSchema({ relations: ["profile"] });
+ * type UserGet = z.infer<typeof UserGetSchema>;
+ * UserGetSchema.decode({ include: ["profile"] });
  */
 export function createGetParamsSchema<
     const TRelations extends Parameters<typeof createRelationParamsSchema>[0] = [],
