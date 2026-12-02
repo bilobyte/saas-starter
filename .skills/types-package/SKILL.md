@@ -54,7 +54,7 @@ description: Use when adding or changing shared DTOs and HTTP contracts in packa
 - Preserve SDK-owned Supabase user/session types and internal request context types.
 - Attach shared input schemas with NestJS 12 `@Body({ schema })` / `@Query({ schema })`; the global `ZodValidationPipe` validates with Zod 4 `safeParseAsync` and returns parsed values. Do not instantiate pipes in controllers.
 
-- Preserve existing wire keys; this starter uses `snake_case` in its DTOs. Avoid casing changes during schema migrations.
+- Use `camelCase` for attribute keys in DTOs, HTTP contracts, and their Zod schemas (for example, `organizationId` and `createdAt`). Map database columns such as `organization_id` and `created_at` to those keys when building the DTO.
 - Prefer schema composition over duplicating large shapes.
 - Alias DTOs instead of redefining request bodies when the transport shape is identical.
 - Channel-specific `payloads.ts` files should stay thin; if they only alias a shared/common payload type, that is acceptable.

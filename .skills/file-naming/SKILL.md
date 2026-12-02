@@ -24,7 +24,8 @@ description: Use when creating or renaming files and folders to keep naming, suf
 
 ## Casing for fields and type shapes
 
-- API/DTO/DB keys should stay `snake_case` to match existing contracts and schema columns.
+- Use `camelCase` for DTO and HTTP contract fields (for example, `createdAt`).
+- Use `snake_case` for database table and column names (for example, `created_at`).
 - Type names and interface names stay `PascalCase`.
 
 ## Existing exceptions (do not copy for new files)
