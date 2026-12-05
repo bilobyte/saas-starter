@@ -31,8 +31,8 @@ description: Use when creating or renaming files and folders to keep naming, suf
 ## Existing exceptions (do not copy for new files)
 
 - Current non-kebab filenames outside deprecated folders are:
-  - `apps/dashboard/src/app/(auth)/login/_components/LoginForm.tsx`
-  - `apps/dashboard/src/components/providers/ReactQueryProvider.tsx`
+  - `apps/web/src/app/(auth)/login/_components/LoginForm.tsx`
+  - `apps/web/src/components/providers/ReactQueryProvider.tsx`
 
 ## Verification command
 

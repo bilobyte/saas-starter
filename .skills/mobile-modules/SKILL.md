@@ -9,7 +9,7 @@ description: Use only if a mobile app is added back to this repo; covers module 
 
 - The starter does not currently ship an `apps/mobile` app.
 - Use this skill only if a mobile app is added back into the repo.
-- If mobile is reintroduced, mirror the same contract-first layering used by `apps/dashboard`.
+- If mobile is reintroduced, mirror the same contract-first layering used by `apps/web`.
 
 ## Guidance if mobile returns
 

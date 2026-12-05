@@ -1,4 +1,4 @@
 interface:
   display_name: "Admin Modules"
-  short_description: "Conventions for apps/dashboard feature modules"
-  default_prompt: "Use $admin-modules to implement or refactor apps/dashboard module API, hooks, components, and context layers."
+  short_description: "Conventions for apps/web feature modules"
+  default_prompt: "Use $admin-modules to implement or refactor apps/web module API, hooks, components, and context layers."

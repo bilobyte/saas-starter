@@ -1,6 +1,6 @@
 ---
 name: admin-ui
-description: Use when implementing or refactoring UI in apps/admin, including drawers, forms, layout composition, and UI interaction patterns. Trigger on requests mentioning drawer/sheet components, form UX, admin page UI structure, or reusable admin UI conventions.
+description: Use when implementing or refactoring UI in apps/web, including drawers, forms, layout composition, and UI interaction patterns. Trigger on requests mentioning drawer/sheet components, form UX, admin page UI structure, or reusable admin UI conventions.
 ---
 
 # Admin UI

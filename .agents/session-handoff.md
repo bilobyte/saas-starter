@@ -1,7 +1,7 @@
-- Objective — simplify modules-package using the types-package skill as the model.
-- Active skills — skill-creator and modules-package.
-- Decision — keep shared boundaries in the entrypoint and route service and repository tasks to focused guides.
-- Files changed — .skills/modules-package/SKILL.md, references/services.md, references/repositories.md, and this handoff.
-- Verified — skill validator passed, both reference links resolved, and git diff --check passed. Scope and provider guidance matches package source.
-- Remaining tasks and open questions — none. Application tests were skipped for this documentation-only change.
+- Objective — apply the five clean-code principles to the project skills where the review identified gaps.
+- Active skill — skill-creator.
+- Decisions — put shared coding guidance in the session overview, make layer changes conditional, and correct stale frontend paths while preserving skill names.
+- Files changed — .agents/overview.md, this handoff, the architecture, admin-modules, and api-backend guides, and frontend paths in admin-modules metadata and the admin-ui, file-naming, and mobile-modules guides.
+- Verified — all ten skills passed the validator; the edited guide links, frontend paths, admin module metadata, and diff checks passed.
+- Remaining tasks and open questions — none. Application tests were skipped for these documentation and metadata changes.
 - Exact next step — ready for review.
