@@ -1,7 +1,7 @@
-- Objective — migrate workspace typechecking to TypeScript 7 on the new chore/typescript-7 branch in this working tree.
-- Active skills — none. Changes are limited to compiler tooling.
-- Decision — typescript7 supplies native tsc 7.0.2. The typescript dependency supplies the 6.0.2 JavaScript API for existing tool integrations.
-- Files changed — root, apps/api, packages/constants and packages/modules package.json files, pnpm-lock.yaml and this handoff.
-- Verified — frozen install, peer dependencies, tsc version in every workspace, all 12 uncached typecheck pipeline tasks, all 7 uncached builds and all 23 API tests.
-- Remaining tasks and open risks — no outstanding migration failures. Interactive dev servers were not exercised.
-- Next step — migration complete.
+- Objective — simplify modules-package using the types-package skill as the model.
+- Active skills — skill-creator and modules-package.
+- Decision — keep shared boundaries in the entrypoint and route service and repository tasks to focused guides.
+- Files changed — .skills/modules-package/SKILL.md, references/services.md, references/repositories.md, and this handoff.
+- Verified — skill validator passed, both reference links resolved, and git diff --check passed. Scope and provider guidance matches package source.
+- Remaining tasks and open questions — none. Application tests were skipped for this documentation-only change.
+- Exact next step — ready for review.
